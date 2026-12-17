@@ -1,0 +1,54 @@
+name: Build Linux
+
+# Builds the Linux app and itm terminal UI on every push and pull request.
+# Download the files from the run's "Artifacts" section.
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+
+      - name: Install Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build Linux bundles
+        run: npx tauri build --bundles deb,rpm,appimage
+
+      - name: Pack itm terminal UI
+        run: |
+          set -euo pipefail
+          mkdir -p out itm-pkg
+          cp target/release/bundle/deb/*.deb out/
+          cp target/release/bundle/rpm/*.rpm out/
+          cp target/release/bundle/appimage/*.AppImage out/
+          cp target/release/itm LICENSE itm-pkg/
+          tar czf out/itm-x86_64-unknown-linux-gnu.tar.gz itm-pkg
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: infinity-task-manager-linux-x86_64
+          path: out/*

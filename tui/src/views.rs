@@ -3,7 +3,7 @@
 
 use crate::app::{App, SortKey, Tab};
 use crate::format;
-use otm_core::{DiskNode, NodeKind, ProcessInfo};
+use itm_core::{DiskNode, NodeKind, ProcessInfo};
 use ratatui::layout::{Alignment, Constraint};
 use ratatui::style::{Color, Modifier, Style};
 use ratatui::text::Line;

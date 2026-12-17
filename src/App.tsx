@@ -159,8 +159,8 @@ function App() {
           {/* The desktop window's title bar already shows the logo and name. */}
           {!isTauri() && (
             <span className="brand-title">
-              <img className="brand-logo" src="open%20task%20manager.svg" alt="" />
-              <span className="brand-text">Open Task Manager</span>
+              <img className="brand-logo" src="infinity-task-manager.svg" alt="" />
+              <span className="brand-text">Infinity Task Manager</span>
             </span>
           )}
         </div>

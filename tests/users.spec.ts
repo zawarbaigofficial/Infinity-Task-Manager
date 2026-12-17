@@ -7,12 +7,12 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("groups processes by owning user", async ({ page }) => {
-  await expect(page.locator(".row", { hasText: "sabaoongfx" })).toBeVisible();
+  await expect(page.locator(".row", { hasText: "zawarbaigofficial" })).toBeVisible();
   await expect(page.locator(".row", { hasText: "SYSTEM" })).toBeVisible();
 });
 
 test("expanding a user shows their individual processes", async ({ page }) => {
-  const userRow = page.locator(".row", { hasText: "sabaoongfx" }).first();
+  const userRow = page.locator(".row", { hasText: "zawarbaigofficial" }).first();
   await expect(page.locator(".sub-row")).toHaveCount(0);
   await userRow.click();
   const subRowCount = await page.locator(".sub-row").count();

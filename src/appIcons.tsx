@@ -307,9 +307,9 @@ const COMPILED = RULES.map((rule) => ({
 // ~120 patterns for hundreds of rows every 1.5 seconds.
 const lookupCache = new Map<string, BrandIcon | null>();
 
-// This app itself (the GUI's process and otm) shows its own logo, not a brand icon.
-const OWN_NAMES = new Set(["open task manager", "otm"]);
-const OWN_ICON: BrandIcon = { slug: "open-task-manager", path: "", fill: "" };
+// This app itself (the GUI's process and itm) shows its own logo, not a brand icon.
+const OWN_NAMES = new Set(["infinity task manager", "itm"]);
+const OWN_ICON: BrandIcon = { slug: "infinity-task-manager", path: "", fill: "" };
 
 export function findBrandIcon(name: string): BrandIcon | null {
   const cached = lookupCache.get(name);
@@ -325,8 +325,7 @@ export function findBrandIcon(name: string): BrandIcon | null {
 export function ProcIcon({ name, size = 20 }: { name: string; size?: number }) {
   const brand = findBrandIcon(name);
   if (brand === OWN_ICON) {
-    // Relative, not "/...": the website embeds this build under a subfolder (see CLAUDE.md).
-    return <img src="open%20task%20manager.svg" width={size} height={size} className="proc-icon-svg" alt="" />;
+    return <img src="infinity-task-manager.svg" width={size} height={size} className="proc-icon-svg" alt="" />;
   }
   if (brand) {
     return (

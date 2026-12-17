@@ -1,9 +1,9 @@
-use otm_core::{DiskScan, Monitor, ScanProgress, ServiceInfo, Snapshot, StartupAppInfo};
+use itm_core::{DiskScan, Monitor, ScanProgress, ServiceInfo, Snapshot, StartupAppInfo};
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 use tauri::State;
 
-// All data collection lives in the `otm-core` crate (shared with the terminal UI in `tui/`);
+// All data collection lives in the `itm-core` crate (shared with the terminal UI in `tui/`);
 // these commands are thin wrappers that expose it to the frontend.
 // The monitor's first CPU reading takes about half a second on Windows, so it's created off the
 // main thread: `None` until then.
@@ -37,12 +37,12 @@ fn reset_app_history(state: State<AppState>) -> bool {
 // Both are async so reading them never freezes the window.
 #[tauri::command]
 async fn get_services() -> Result<Vec<ServiceInfo>, String> {
-    tauri::async_runtime::spawn_blocking(otm_core::get_services).await.map_err(|e| e.to_string())
+    tauri::async_runtime::spawn_blocking(itm_core::get_services).await.map_err(|e| e.to_string())
 }
 
 #[tauri::command]
 async fn get_startup_apps() -> Result<Vec<StartupAppInfo>, String> {
-    tauri::async_runtime::spawn_blocking(otm_core::get_startup_apps).await.map_err(|e| e.to_string())
+    tauri::async_runtime::spawn_blocking(itm_core::get_startup_apps).await.map_err(|e| e.to_string())
 }
 
 /// Scans `path`, or the home folder when it's omitted. Async so the (possibly minutes-long)
@@ -51,10 +51,10 @@ async fn get_startup_apps() -> Result<Vec<StartupAppInfo>, String> {
 async fn scan_disk(state: State<'_, DiskScanState>, path: Option<String>) -> Result<DiskScan, String> {
     let path = match path {
         Some(p) => PathBuf::from(p),
-        None => otm_core::home_dir().ok_or("No home folder found")?,
+        None => itm_core::home_dir().ok_or("No home folder found")?,
     };
     let progress = state.0.clone();
-    tauri::async_runtime::spawn_blocking(move || otm_core::scan_disk_usage(&path, &progress))
+    tauri::async_runtime::spawn_blocking(move || itm_core::scan_disk_usage(&path, &progress))
         .await
         .map_err(|e| e.to_string())?
 }

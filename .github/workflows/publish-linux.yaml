@@ -1,32 +1,26 @@
 name: Publish Linux packages
 
-# Runs when a release is published (i.e. after release.yaml's draft has been reviewed and
-# published), so apt/pacman users only ever see releases that were actually shipped.
-#
-# Everything lands on one GitHub Pages site, rebuilt from scratch each release (only the newest
-# version is kept; package managers only need that):
+# Runs when a release is published (after release.yaml's draft is reviewed and published).
+# Everything lands on one GitHub Pages site, rebuilt from scratch each release:
 #   /                  signed apt repo      (dists/, pool/)
-#   /arch/x86_64/      signed pacman repo   (open-task-manager.db + packages)
-#   /KEY.asc           the public key that signs both (ASCII-armored, as apt and pacman-key expect)
-#   /KEY.gpg           the same file under its old name, for install commands written before KEY.asc
+#   /arch/x86_64/      signed pacman repo   (infinity-task-manager.db + packages)
+#   /KEY.asc           the public key that signs both
+#   /KEY.gpg           the same file under its old name
 #
-# Pre-release tags containing '-' (v1.0.0-beta.1) are skipped entirely: pacman's pkgver can't
-# contain '-', and the stable repos shouldn't get betas anyway.
+# Pre-release tags containing '-' (v1.0.0-beta.1) are skipped: pacman's pkgver can't contain '-'.
 on:
   release:
     types: [published]
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag to publish (e.g. v0.3.0)'
+        description: 'Release tag to publish (e.g. v0.6.0)'
         required: true
 
 env:
   TAG: ${{ github.event.release.tag_name || inputs.tag }}
 
 jobs:
-  # Builds from source inside Arch itself (so it links against Arch's own webkit2gtk), using the
-  # same PKGBUILD as the AUR source package.
   pacman:
     if: ${{ !contains(github.event.release.tag_name || inputs.tag, '-') }}
     runs-on: ubuntu-latest
@@ -43,12 +37,12 @@ jobs:
           useradd -m builder
           echo 'builder ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/builder
           mkdir /build
-          cp packaging/aur/open-task-manager/PKGBUILD /build/
+          cp packaging/aur/infinity-task-manager/PKGBUILD /build/
           sed -i "s/^pkgver=.*/pkgver=${TAG#v}/; s/^pkgrel=.*/pkgrel=1/" /build/PKGBUILD
           chown -R builder /build
           cd /build
           sudo -u builder updpkgsums
-          sudo -u builder env PACKAGER="Sabaoon" makepkg --syncdeps --noconfirm
+          sudo -u builder env PACKAGER="Infinity Linux OS" makepkg --syncdeps --noconfirm
 
       - name: Sign and create repo
         env:
@@ -60,8 +54,6 @@ jobs:
           name: arch-repo
           path: arch-repo
 
-  # Builds the apt repo and deploys the whole Pages site. Requires the pacman job, so a failed
-  # Arch build leaves the previous site (both repos) untouched instead of half-updating it.
   pages:
     needs: pacman
     runs-on: ubuntu-latest
@@ -94,7 +86,7 @@ jobs:
           cp packaging/apt/distributions reprepro/conf/
           reprepro --basedir reprepro --outdir "$PWD/public" includedeb stable debs/*.deb
           gpg --armor --export > public/KEY.asc
-          cp public/KEY.asc public/KEY.gpg   # old install instructions still fetch this name
+          cp public/KEY.asc public/KEY.gpg
           touch public/.nojekyll
 
       - uses: actions/download-artifact@v8
@@ -110,8 +102,7 @@ jobs:
         uses: actions/deploy-pages@v5
 
   # AUR: a source-built package and a -bin package that repackages the release .deb.
-  # AUR registration is currently closed, so this quietly skips until the
-  # AUR_SSH_PRIVATE_KEY secret exists; adding it later needs no workflow change.
+  # Skips when AUR_SSH_PRIVATE_KEY is not set.
   aur:
     if: ${{ !contains(github.event.release.tag_name || inputs.tag, '-') }}
     runs-on: ubuntu-latest
@@ -120,7 +111,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        pkg: [open-task-manager, open-task-manager-bin]
+        pkg: [infinity-task-manager, infinity-task-manager-bin]
     steps:
       - name: Skip without an AUR key
         if: ${{ env.AUR_SSH_PRIVATE_KEY == '' }}
@@ -139,7 +130,7 @@ jobs:
           pkgname: ${{ matrix.pkg }}
           pkgbuild: packaging/aur/${{ matrix.pkg }}/PKGBUILD
           updpkgsums: true
-          commit_username: sabaoongfx
-          commit_email: sabaoongfx@users.noreply.github.com
+          commit_username: zawarbaigofficial
+          commit_email: zawarbaigofficial@users.noreply.github.com
           ssh_private_key: ${{ env.AUR_SSH_PRIVATE_KEY }}
           commit_message: Update to ${{ env.TAG }}

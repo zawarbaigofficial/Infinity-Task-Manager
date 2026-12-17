@@ -2893,10 +2893,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "open-task-manager"
+name = "infinity-task-manager"
 version = "0.6.0"
 dependencies = [
- "otm-core",
+ "itm-core",
  "tauri",
  "tauri-build",
  "tauri-plugin-opener",
@@ -2928,15 +2928,15 @@ dependencies = [
 ]
 
 [[package]]
-name = "otm"
+name = "itm"
 version = "0.6.0"
 dependencies = [
- "otm-core",
+ "itm-core",
  "ratatui",
 ]
 
 [[package]]
-name = "otm-core"
+name = "itm-core"
 version = "0.6.0"
 dependencies = [
  "rayon",

@@ -58,13 +58,13 @@ fn draw_top_bar(frame: &mut Frame, app: &mut App, area: Rect) {
     let tabs_width = |pad: usize| -> usize {
         Tab::ALL.iter().enumerate().map(|(i, t)| format!("{} {}", i + 1, t.label()).chars().count() + pad).sum()
     };
-    let full_brand = " ◆ Open Task Manager ";
+    let full_brand = " ◆ Infinity Task Manager ";
     let (brand, pad) = if full_brand.chars().count() + tabs_width(2) <= area.width as usize {
         (full_brand, 2)
     } else if full_brand.chars().count() + tabs_width(1) <= area.width as usize {
         (full_brand, 1)
     } else {
-        (" ◆ OTM ", 1)
+        (" ◆ ITM ", 1)
     };
 
     let mut spans = vec![Span::styled(brand, Style::new().fg(ACCENT).bold())];

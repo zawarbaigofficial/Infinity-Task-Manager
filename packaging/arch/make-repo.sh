@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Signs built packages and turns them into a signed pacman repo named "open-task-manager".
+# Signs built packages and turns them into a signed pacman repo named "infinity-task-manager".
 # Used by .github/workflows/publish-linux.yaml; runnable locally too.
 #
 # Usage: make-repo.sh <dir containing *.pkg.tar.zst> <output dir>
@@ -19,9 +19,9 @@ cd "$out"
 for pkg in *.pkg.tar.zst; do
   gpg --batch --yes --detach-sign --no-armor "$pkg"
 done
-repo-add --sign --include-sigs open-task-manager.db.tar.gz ./*.pkg.tar.zst
+repo-add --sign --include-sigs infinity-task-manager.db.tar.gz ./*.pkg.tar.zst
 
-# repo-add makes open-task-manager.db/.files (and their .sig) symlinks to the .tar.gz files.
+# repo-add makes infinity-task-manager.db/.files (and their .sig) symlinks to the .tar.gz files.
 # GitHub Pages doesn't serve symlinks, so replace them with real copies.
 find . -maxdepth 1 -type l -print0 | while IFS= read -r -d '' link; do
   cp --remove-destination "$(readlink -f "$link")" "$link"

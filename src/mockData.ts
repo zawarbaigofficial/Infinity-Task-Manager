@@ -15,30 +15,30 @@ function mb(n: number) {
 }
 
 let seedState: Seed[] = [
-  { pid: 1000, name: "Google Chrome", baseCpu: 8, baseMem: mb(900), baseDisk: mb(0.4), user: "sabaoongfx" },
-  { pid: 1001, name: "Google Chrome", baseCpu: 3, baseMem: mb(320), baseDisk: mb(0.1), user: "sabaoongfx" },
-  { pid: 1002, name: "Google Chrome", baseCpu: 1.5, baseMem: mb(210), baseDisk: 0, user: "sabaoongfx" },
-  { pid: 1003, name: "Google Chrome", baseCpu: 0.4, baseMem: mb(180), baseDisk: 0, user: "sabaoongfx" },
-  { pid: 1004, name: "Google Chrome", baseCpu: 0.2, baseMem: mb(160), baseDisk: 0, user: "sabaoongfx" },
-  { pid: 1007, name: "Microsoft Edge", baseCpu: 3, baseMem: mb(300), baseDisk: mb(0.05), user: "sabaoongfx" },
-  { pid: 1008, name: "Microsoft Edge", baseCpu: 0.9, baseMem: mb(140), baseDisk: 0, user: "sabaoongfx" },
-  { pid: 1014, name: "Notepad", baseCpu: 0, baseMem: mb(17), baseDisk: 0, user: "sabaoongfx" },
-  { pid: 1021, name: "Open Task Manager", baseCpu: 1.3, baseMem: mb(57), baseDisk: 0, user: "sabaoongfx" },
-  { pid: 1028, name: "Visual Studio Code", baseCpu: 0.1, baseMem: mb(219), baseDisk: mb(0.02), user: "sabaoongfx" },
-  { pid: 1035, name: "Spotify", baseCpu: 0.1, baseMem: mb(786), baseDisk: mb(0.15), user: "sabaoongfx" },
+  { pid: 1000, name: "Google Chrome", baseCpu: 8, baseMem: mb(900), baseDisk: mb(0.4), user: "zawarbaigofficial" },
+  { pid: 1001, name: "Google Chrome", baseCpu: 3, baseMem: mb(320), baseDisk: mb(0.1), user: "zawarbaigofficial" },
+  { pid: 1002, name: "Google Chrome", baseCpu: 1.5, baseMem: mb(210), baseDisk: 0, user: "zawarbaigofficial" },
+  { pid: 1003, name: "Google Chrome", baseCpu: 0.4, baseMem: mb(180), baseDisk: 0, user: "zawarbaigofficial" },
+  { pid: 1004, name: "Google Chrome", baseCpu: 0.2, baseMem: mb(160), baseDisk: 0, user: "zawarbaigofficial" },
+  { pid: 1007, name: "Microsoft Edge", baseCpu: 3, baseMem: mb(300), baseDisk: mb(0.05), user: "zawarbaigofficial" },
+  { pid: 1008, name: "Microsoft Edge", baseCpu: 0.9, baseMem: mb(140), baseDisk: 0, user: "zawarbaigofficial" },
+  { pid: 1014, name: "Notepad", baseCpu: 0, baseMem: mb(17), baseDisk: 0, user: "zawarbaigofficial" },
+  { pid: 1021, name: "Infinity Task Manager", baseCpu: 1.3, baseMem: mb(57), baseDisk: 0, user: "zawarbaigofficial" },
+  { pid: 1028, name: "Visual Studio Code", baseCpu: 0.1, baseMem: mb(219), baseDisk: mb(0.02), user: "zawarbaigofficial" },
+  { pid: 1035, name: "Spotify", baseCpu: 0.1, baseMem: mb(786), baseDisk: mb(0.15), user: "zawarbaigofficial" },
   { pid: 1042, name: "Antimalware Service Executable", baseCpu: 0.1, baseMem: mb(12), baseDisk: mb(0.3), user: "SYSTEM" },
   { pid: 1049, name: "System", baseCpu: 0.2, baseMem: mb(4), baseDisk: mb(0.05), user: "SYSTEM" },
   { pid: 1056, name: "svchost.exe", baseCpu: 0.6, baseMem: mb(2), baseDisk: 0, user: "SYSTEM" },
   { pid: 1057, name: "svchost.exe", baseCpu: 0.1, baseMem: mb(3), baseDisk: 0, user: "SYSTEM" },
   { pid: 1058, name: "svchost.exe", baseCpu: 0.1, baseMem: mb(5), baseDisk: 0, user: "LOCAL SERVICE" },
-  { pid: 1063, name: "crashpad_handler", baseCpu: 0.1, baseMem: mb(3), baseDisk: 0, user: "sabaoongfx" },
-  { pid: 1064, name: "crashpad_handler", baseCpu: 0.1, baseMem: mb(1), baseDisk: 0, user: "sabaoongfx" },
-  { pid: 1070, name: "COM Surrogate", baseCpu: 0.2, baseMem: mb(30), baseDisk: 0, user: "sabaoongfx" },
-  { pid: 1071, name: "COM Surrogate", baseCpu: 0.1, baseMem: mb(2), baseDisk: 0, user: "sabaoongfx" },
+  { pid: 1063, name: "crashpad_handler", baseCpu: 0.1, baseMem: mb(3), baseDisk: 0, user: "zawarbaigofficial" },
+  { pid: 1064, name: "crashpad_handler", baseCpu: 0.1, baseMem: mb(1), baseDisk: 0, user: "zawarbaigofficial" },
+  { pid: 1070, name: "COM Surrogate", baseCpu: 0.2, baseMem: mb(30), baseDisk: 0, user: "zawarbaigofficial" },
+  { pid: 1071, name: "COM Surrogate", baseCpu: 0.1, baseMem: mb(2), baseDisk: 0, user: "zawarbaigofficial" },
   { pid: 1077, name: "Registry", baseCpu: 0.4, baseMem: mb(8), baseDisk: 0, user: "SYSTEM" },
-  { pid: 1084, name: "Runtime Broker", baseCpu: 0.3, baseMem: mb(8), baseDisk: 0, user: "sabaoongfx" },
-  { pid: 1091, name: "Desktop Window Manager", baseCpu: 0.4, baseMem: mb(8), baseDisk: 0, user: "sabaoongfx" },
-  { pid: 1098, name: "Explorer", baseCpu: 0.5, baseMem: mb(8), baseDisk: mb(0.02), user: "sabaoongfx" },
+  { pid: 1084, name: "Runtime Broker", baseCpu: 0.3, baseMem: mb(8), baseDisk: 0, user: "zawarbaigofficial" },
+  { pid: 1091, name: "Desktop Window Manager", baseCpu: 0.4, baseMem: mb(8), baseDisk: 0, user: "zawarbaigofficial" },
+  { pid: 1098, name: "Explorer", baseCpu: 0.5, baseMem: mb(8), baseDisk: mb(0.02), user: "zawarbaigofficial" },
 ];
 
 export function isTauri(): boolean {
@@ -217,9 +217,9 @@ export async function mockDiskScan(path: string | null): Promise<DiskScan> {
     ]),
     mockDir("Documents", [
       mockDir("Projects", [
-        mockDir("open-task-manager", [
+        mockDir("infinity-task-manager", [
           mockDir("node_modules", [mockOther(18_430, 420)]),
-          mockDir("target", [mockFile("otm", 18), mockOther(5_210, 1900)]),
+          mockDir("target", [mockFile("itm", 18), mockOther(5_210, 1900)]),
         ]),
       ]),
       mockDir("Invoices", mockSeries("invoice", "pdf", 40, 0.8)),

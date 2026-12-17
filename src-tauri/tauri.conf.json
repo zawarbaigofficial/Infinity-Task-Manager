@@ -1,19 +1,19 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "open-task-manager",
+  "productName": "infinity-task-manager",
   "version": "0.6.0",
-  "identifier": "com.reddragon.task-manager",
+  "identifier": "io.github.zawarbaigofficial.InfinityTaskManager",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",
     "beforeBuildCommand": "npm run build",
     "frontendDist": "../dist",
-    "beforeBundleCommand": "cargo build --release --locked -p otm"
+    "beforeBundleCommand": "cargo build --release --locked -p itm"
   },
   "app": {
     "windows": [
       {
-        "title": "Open Task Manager",
+        "title": "Infinity Task Manager",
         "width": 1200,
         "height": 800
       }
@@ -24,10 +24,10 @@
   },
   "bundle": {
     "active": true,
-    "publisher": "Sabaoon",
+    "publisher": "Infinity Linux OS",
     "targets": "all",
-    "shortDescription": "A fast, open-source process and performance monitor",
-    "longDescription": "Open Task Manager is a fast, open-source process and performance monitor for Windows, macOS, and Linux, built with Tauri and Rust instead of Electron.",
+    "shortDescription": "Default system monitor for Infinity Linux OS",
+    "longDescription": "Infinity Task Manager is the default system monitor and process manager for Infinity Linux OS. It is fast and open source, with a desktop app and a terminal UI (itm), built with Tauri and Rust instead of Electron.",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -38,35 +38,39 @@
     ],
     "linux": {
       "deb": {
-        "desktopTemplate": "assets/open-task-manager.desktop.hbs",
+        "desktopTemplate": "assets/infinity-task-manager.desktop.hbs",
         "section": "utils",
         "files": {
-          "/usr/bin/otm": "../target/release/otm",
-          "/usr/share/metainfo/io.github.sabaoongfx.OpenTaskManager.appdata.xml": "../packaging/linux/io.github.sabaoongfx.OpenTaskManager.appdata.xml"
+          "/usr/bin/itm": "../target/release/itm",
+          "/usr/share/metainfo/io.github.zawarbaigofficial.InfinityTaskManager.appdata.xml": "../packaging/linux/io.github.zawarbaigofficial.InfinityTaskManager.appdata.xml"
         },
         "conflicts": [
-          "task-manager"
+          "task-manager",
+          "open-task-manager"
         ],
         "replaces": [
-          "task-manager"
+          "task-manager",
+          "open-task-manager"
         ]
       },
       "rpm": {
-        "desktopTemplate": "assets/open-task-manager.desktop.hbs",
+        "desktopTemplate": "assets/infinity-task-manager.desktop.hbs",
         "files": {
-          "/usr/bin/otm": "../target/release/otm",
-          "/usr/share/metainfo/io.github.sabaoongfx.OpenTaskManager.appdata.xml": "../packaging/linux/io.github.sabaoongfx.OpenTaskManager.appdata.xml"
+          "/usr/bin/itm": "../target/release/itm",
+          "/usr/share/metainfo/io.github.zawarbaigofficial.InfinityTaskManager.appdata.xml": "../packaging/linux/io.github.zawarbaigofficial.InfinityTaskManager.appdata.xml"
         },
         "conflicts": [
-          "task-manager"
+          "task-manager",
+          "open-task-manager"
         ],
         "obsoletes": [
-          "task-manager"
+          "task-manager",
+          "open-task-manager"
         ]
       },
       "appimage": {
         "files": {
-          "/usr/share/metainfo/io.github.sabaoongfx.OpenTaskManager.appdata.xml": "../packaging/linux/io.github.sabaoongfx.OpenTaskManager.appdata.xml"
+          "/usr/share/metainfo/io.github.zawarbaigofficial.InfinityTaskManager.appdata.xml": "../packaging/linux/io.github.zawarbaigofficial.InfinityTaskManager.appdata.xml"
         }
       }
     },

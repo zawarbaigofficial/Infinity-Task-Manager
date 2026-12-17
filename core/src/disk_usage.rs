@@ -1,5 +1,5 @@
 //! WinDirStat-style disk usage scan: walks a folder, sizes every file and folder, and tallies
-//! space per file extension. Shared by the GUI's Disk usage tab and `otm`'s.
+//! space per file extension. Shared by the GUI's Disk usage tab and `itm`'s.
 
 use rayon::prelude::*;
 use serde::Serialize;
@@ -257,7 +257,7 @@ mod tests {
     use super::*;
 
     fn temp_tree() -> PathBuf {
-        let dir = std::env::temp_dir().join(format!("otm-disk-usage-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("itm-disk-usage-test-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(dir.join("videos/old")).unwrap();
         fs::create_dir_all(dir.join("empty")).unwrap();
@@ -326,7 +326,7 @@ mod tests {
     #[test]
     fn rejects_files_and_missing_paths() {
         assert!(scan_disk_usage(Path::new("/definitely/not/here"), &ScanProgress::new()).is_err());
-        let file = std::env::temp_dir().join(format!("otm-disk-usage-file-{}", std::process::id()));
+        let file = std::env::temp_dir().join(format!("itm-disk-usage-file-{}", std::process::id()));
         fs::write(&file, b"x").unwrap();
         let result = scan_disk_usage(&file, &ScanProgress::new());
         let _ = fs::remove_file(&file);

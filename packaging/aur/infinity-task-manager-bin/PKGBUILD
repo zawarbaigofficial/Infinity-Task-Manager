@@ -1,0 +1,26 @@
+# Maintainer: Infinity Linux OS
+#
+# Repackages the prebuilt .deb from the GitHub release (it already contains both binaries).
+# pkgver and sha256sums are rewritten by .github/workflows/publish-linux.yaml on every
+# published GitHub release; edit everything else here.
+pkgname=infinity-task-manager-bin
+_pkgname=infinity-task-manager
+pkgver=0.6.0
+pkgrel=1
+pkgdesc="Default system monitor for Infinity Linux OS: desktop app (infinity-task-manager) and terminal UI (itm) (prebuilt)"
+arch=('x86_64')
+url="https://github.com/zawarbaigofficial/Infinity-Task-Manager"
+license=('MIT')
+depends=('webkit2gtk-4.1' 'gtk3' 'gcc-libs' 'glibc')
+provides=("$_pkgname" 'itm')
+conflicts=("$_pkgname" 'itm')
+options=('!strip' '!debug')
+source=("$url/releases/download/v$pkgver/${_pkgname}_${pkgver}_amd64.deb"
+        "LICENSE-$pkgver::https://raw.githubusercontent.com/zawarbaigofficial/Infinity-Task-Manager/v$pkgver/LICENSE")
+sha256sums=('SKIP'
+            'SKIP')
+
+package() {
+  bsdtar -xf data.tar.gz -C "$pkgdir"
+  install -Dm644 "LICENSE-$pkgver" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

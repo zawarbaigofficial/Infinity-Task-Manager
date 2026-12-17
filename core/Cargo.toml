@@ -1,6 +1,6 @@
 [package]
-name = "otm-core"
-description = "System data collection shared by the Open Task Manager GUI and TUI"
+name = "itm-core"
+description = "System data collection shared by the Infinity Task Manager GUI and itm TUI"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

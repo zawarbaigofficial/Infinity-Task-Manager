@@ -158,7 +158,7 @@ pub fn prettify_process_name(raw: &str) -> String {
     raw.to_string()
 }
 
-/// Linux cuts a process's name to 15 bytes ("WebKitWebProces", "open-task-manag"). Finds the full
+/// Linux cuts a process's name to 15 bytes ("WebKitWebProces", "infinity-task-m"). Finds the full
 /// one: the executable's file name, or failing that (other users' executables can't be read) the
 /// first word of the command line, which anyone can read. Either only counts if it starts with
 /// the cut name. `Monitor` caches the answer per process.
@@ -624,10 +624,10 @@ mod tests {
 
     #[test]
     fn shows_full_names_longer_than_15_characters() {
-        let dir = std::env::temp_dir().join(format!("otm-name-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("itm-name-test-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         // A copy, not a symlink: the name has to come from the executable's own file name.
-        let exe = dir.join("otm-long-name-test-sleeper");
+        let exe = dir.join("itm-long-name-test-sleeper");
         std::fs::copy("/bin/sleep", &exe).unwrap();
         let mut child = std::process::Command::new(&exe).arg("5").spawn().unwrap();
 
@@ -638,7 +638,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
 
         let listed = snapshot.processes.iter().find(|p| p.pid == child.id()).expect("child listed");
-        assert_eq!(listed.name, "Otm Long Name Test Sleeper");
+        assert_eq!(listed.name, "Itm Long Name Test Sleeper");
     }
 
     #[test]

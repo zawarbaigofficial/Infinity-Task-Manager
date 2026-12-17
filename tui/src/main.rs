@@ -1,9 +1,7 @@
-//! `otm` — Open Task Manager in the terminal. Uses the same `otm-core` data collection as the
+//! `itm` — Infinity Task Manager in the terminal. Uses the same `itm-core` data collection as the
 //! Tauri app, so every number here matches the GUI.
 
 mod app;
-#[cfg(test)]
-mod demo;
 mod format;
 mod ui;
 mod views;
@@ -15,9 +13,9 @@ use std::io;
 use std::time::{Duration, Instant};
 
 const USAGE: &str = "\
-otm — Open Task Manager in the terminal
+itm — Infinity Task Manager in the terminal
 
-Usage: otm [options]
+Usage: itm [options]
 
 Options:
   -i, --interval <ms>  refresh interval in milliseconds (default 1500, min 250)
@@ -36,7 +34,7 @@ fn parse_args() -> Result<Duration, String> {
                 std::process::exit(0);
             }
             "-V" | "--version" => {
-                println!("otm {}", env!("CARGO_PKG_VERSION"));
+                println!("itm {}", env!("CARGO_PKG_VERSION"));
                 std::process::exit(0);
             }
             "-i" | "--interval" => {
@@ -80,8 +78,8 @@ fn main() -> io::Result<()> {
     };
 
     // Collect the first snapshot before taking over the screen.
-    // The Disk usage tab scans the folder otm was started in, like `du` or `ncdu`.
-    let disk_root = std::env::current_dir().ok().or_else(otm_core::home_dir).unwrap_or_else(|| "/".into());
+    // The Disk usage tab scans the folder itm was started in, like `du` or `ncdu`.
+    let disk_root = std::env::current_dir().ok().or_else(itm_core::home_dir).unwrap_or_else(|| "/".into());
     let mut app = App::new(interval, disk_root);
 
     let mut terminal = ratatui::init();
@@ -109,7 +107,7 @@ mod tests {
     use ratatui::Terminal;
 
     fn render(app: &mut App) -> String {
-        let mut terminal = Terminal::new(TestBackend::new(120, 32)).unwrap();
+        let mut terminal = Terminal::new(TestBackend::new(140, 32)).unwrap();
         terminal.draw(|frame| ui::draw(frame, app)).unwrap();
         let buffer = terminal.backend().buffer();
         (0..buffer.area.height)
@@ -131,10 +129,10 @@ mod tests {
             press(&mut app, KeyCode::Char(char::from(b'1' + i as u8)));
             assert_eq!(app.tab, tab);
             let screen = render(&mut app);
-            if std::env::var_os("OTM_PRINT").is_some() {
+            if std::env::var_os("ITM_PRINT").is_some() {
                 println!("{screen}\n");
             }
-            assert!(screen.contains("Open Task Manager"));
+            assert!(screen.contains("Infinity Task Manager"));
             let expected = match tab {
                 Tab::Processes => "Apps",
                 Tab::Performance => "Memory",
@@ -200,7 +198,7 @@ mod tests {
 
     #[test]
     fn disk_usage_scans_expands_filters_and_rescans() {
-        let dir = std::env::temp_dir().join(format!("otm-tui-disk-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("itm-tui-disk-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(dir.join("videos/old")).unwrap();
         std::fs::write(dir.join("videos/movie.mkv"), vec![1u8; 300_000]).unwrap();
@@ -231,7 +229,7 @@ mod tests {
         press(&mut app, KeyCode::Down); // videos/ (biggest first)
         press(&mut app, KeyCode::Right);
         let screen = render(&mut app);
-        if std::env::var_os("OTM_PRINT").is_some() {
+        if std::env::var_os("ITM_PRINT").is_some() {
             println!("{screen}\n");
         }
         assert!(screen.contains(&format!("▾ {folder}")) && screen.contains("movie.mkv"), "{screen}");

@@ -1,5 +1,5 @@
 use crate::views::{self, Toggle, View, ViewRow};
-use otm_core::{DiskScan, Monitor, ScanProgress, ServiceInfo, Snapshot, StartupAppInfo};
+use itm_core::{DiskScan, Monitor, ScanProgress, ServiceInfo, Snapshot, StartupAppInfo};
 use ratatui::crossterm::event::{Event, KeyCode, KeyEvent, KeyEventKind, KeyModifiers, MouseButton, MouseEvent, MouseEventKind};
 use ratatui::layout::{Position, Rect};
 use ratatui::widgets::TableState;
@@ -164,7 +164,7 @@ pub struct App {
 }
 
 impl App {
-    /// `disk_root`: the folder the Disk usage tab scans (otm uses the working directory, like `du`).
+    /// `disk_root`: the folder the Disk usage tab scans (itm uses the working directory, like `du`).
     pub fn new(interval: Duration, disk_root: PathBuf) -> Self {
         let mut monitor = Monitor::new();
         let snapshot = monitor.snapshot();
@@ -178,8 +178,8 @@ impl App {
         let mut app = App {
             monitor,
             snapshot,
-            services: otm_core::get_services(),
-            startup_apps: otm_core::get_startup_apps(),
+            services: itm_core::get_services(),
+            startup_apps: itm_core::get_startup_apps(),
             history: History::default(),
             tab: Tab::Processes,
             tabs,
@@ -221,7 +221,7 @@ impl App {
         let (tx, rx) = mpsc::channel();
         let (thread_progress, path) = (progress.clone(), root.clone());
         std::thread::spawn(move || {
-            let _ = tx.send(otm_core::scan_disk_usage(&path, &thread_progress));
+            let _ = tx.send(itm_core::scan_disk_usage(&path, &thread_progress));
         });
         self.disk.root = root;
         self.disk.error = None;
@@ -467,8 +467,8 @@ impl App {
     }
 
     fn reload_lists(&mut self) {
-        self.services = otm_core::get_services();
-        self.startup_apps = otm_core::get_startup_apps();
+        self.services = itm_core::get_services();
+        self.startup_apps = itm_core::get_startup_apps();
         self.set_status("Reloaded");
     }
 
