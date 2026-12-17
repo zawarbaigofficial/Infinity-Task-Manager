@@ -64,7 +64,7 @@ jobs:
         with:
           tag_name: ${{ github.ref_name }}
           name: Infinity Task Manager ${{ github.ref_name }}
-          body: 'Linux build for Infinity Linux OS: .deb, .rpm, .AppImage and the itm terminal UI.'
-          draft: true
+          body: 'Linux build for Infinity Linux OS. Each package is a separate file: .deb, .rpm, .AppImage and the itm terminal UI.'
+          draft: false
           prerelease: false
           files: stable/*
