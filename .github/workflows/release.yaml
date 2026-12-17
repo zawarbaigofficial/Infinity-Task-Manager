@@ -4,6 +4,8 @@ on:
   push:
     tags:
       - 'v*'
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
@@ -58,12 +60,15 @@ jobs:
           name: infinity-task-manager-linux-x86_64
           path: stable/*
 
-      - name: Create draft release
-        if: startsWith(github.ref, 'refs/tags/')
+      - name: Read version
+        id: ver
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_name }}
-          name: Infinity Task Manager ${{ github.ref_name }}
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: Infinity Task Manager v${{ steps.ver.outputs.version }}
           body: 'Linux build for Infinity Linux OS. Each package is a separate file: .deb, .rpm, .AppImage and the itm terminal UI.'
           draft: false
           prerelease: false
