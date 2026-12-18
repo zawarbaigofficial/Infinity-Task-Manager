@@ -9,7 +9,29 @@ on:
   workflow_dispatch:
 
 jobs:
+  check:
+    runs-on: ubuntu-22.04
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
+      publish: ${{ steps.ver.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check version against existing tags
+        id: ver
+        run: |
+          version=$(node -p "require('./package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ "${GITHUB_REF_TYPE}" = "tag" ] || ! git ls-remote --exit-code --tags origin "refs/tags/v$version" >/dev/null; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo "Tag v$version already exists. Skip build and release."
+          fi
+
   build-linux:
+    needs: check
+    if: needs.check.outputs.publish == 'true'
     permissions:
       contents: write
     runs-on: ubuntu-22.04
@@ -60,15 +82,11 @@ jobs:
           name: infinity-task-manager-linux-x86_64
           path: stable/*
 
-      - name: Read version
-        id: ver
-        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
-
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ steps.ver.outputs.version }}
-          name: Infinity Task Manager v${{ steps.ver.outputs.version }}
+          tag_name: v${{ needs.check.outputs.version }}
+          name: Infinity Task Manager v${{ needs.check.outputs.version }}
           body: 'Linux build for Infinity Linux OS. Each package is a separate file: .deb, .rpm, .AppImage and the itm terminal UI.'
           draft: false
           prerelease: false
