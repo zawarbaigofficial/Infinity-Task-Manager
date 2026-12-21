@@ -131,11 +131,18 @@ jobs:
           code=$?
           cat rpm.log
           if [ "$code" -ne 0 ]; then
+            echo
             msg=$(tail -n 30 rpm.log | tr '\n' ' ' | sed 's/%/%25/g')
             echo "::error title=RPM build failed::$msg"
             exit "$code"
           fi
-          cp rpmbuild/RPMS/x86_64/infinity-task-manager-*.rpm Infinity-Task-Manager-x86_64.rpm
+          rpmfile=$(find rpmbuild/RPMS -name 'infinity-task-manager-*.rpm' | head -n 1)
+          if [ -z "$rpmfile" ]; then
+            echo
+            echo "::error title=RPM file not found::$(find rpmbuild -maxdepth 4 -type f | tr '\n' ' ')"
+            exit 1
+          fi
+          cp "$rpmfile" Infinity-Task-Manager-x86_64.rpm
 
       - uses: actions/upload-artifact@v7
         with:
