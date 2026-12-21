@@ -156,7 +156,7 @@ jobs:
           trap 'code=$?; echo "::error title=AppImage build failed::$(tail -n 40 appimage.log | tr "\n" " " | sed "s/%/%25/g") (exit $code)"' ERR
           exec > >(tee appimage.log) 2>&1
           pacman -S --noconfirm --needed base-devel blueprint-compiler clang cmake desktop-file-utils \
-            gettext git gtk4 libadwaita libdrm libgbm lld meson ninja patchelf patch pkgconf python \
+            gettext git gtk4 libadwaita libdrm lld mesa meson ninja patchelf patch pkgconf python \
             rust squashfs-tools systemd-libs wget zsync
           VERSION="${{ needs.check.outputs.version }}"
           meson setup _build --prefix=/usr -Dbuildtype=release -Dversion="$VERSION"
