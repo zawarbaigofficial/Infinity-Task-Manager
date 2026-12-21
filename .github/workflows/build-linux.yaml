@@ -1,10 +1,8 @@
 name: Build Linux
 
-# Builds the Linux .deb, .rpm and .AppImage on every push and pull request.
-# Download the files from the run's "Artifacts" section.
+# Builds the Linux .deb, .rpm and .AppImage for pull requests and manual runs.
+# Main pushes are built by Release (Linux). Download files from "Artifacts".
 on:
-  push:
-    branches: ['**']
   pull_request:
   workflow_dispatch:
 
