@@ -100,7 +100,9 @@ jobs:
 
       - name: Build .rpm
         run: |
-          set -euo pipefail
+          set -Eeuo pipefail
+          trap 'code=$?; echo "::error title=RPM build failed::$(tail -n 30 rpm.log | tr "\n" " " | sed "s/%/%25/g") (exit $code)"' ERR
+          exec > >(tee rpm.log) 2>&1
           VERSION="${{ needs.check.outputs.version }}"
           cat > infinity-task-manager.spec <<EOF
           Name: infinity-task-manager
@@ -150,7 +152,9 @@ jobs:
 
       - name: Build and bundle AppImage
         run: |
-          set -euxo pipefail
+          set -Eeuxo pipefail
+          trap 'code=$?; echo "::error title=AppImage build failed::$(tail -n 40 appimage.log | tr "\n" " " | sed "s/%/%25/g") (exit $code)"' ERR
+          exec > >(tee appimage.log) 2>&1
           pacman -S --noconfirm --needed base-devel blueprint-compiler clang cmake desktop-file-utils \
             gettext git gtk4 libadwaita libdrm libgbm lld meson ninja patchelf patch pkgconf python \
             rust squashfs-tools systemd-libs wget zsync

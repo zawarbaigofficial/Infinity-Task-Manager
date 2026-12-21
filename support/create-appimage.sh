@@ -48,5 +48,4 @@ export UPINFO="gh-releases-zsync|zawarbaigofficial|Infinity-Task-Manager|latest|
 ./quick-sharun /usr/bin/infinity-task-manager /usr/bin/infinity-task-manager-magpie
 ./quick-sharun --make-appimage
 
-mv "$OUTPATH/$OUTNAME" "$OUTPATH/Infinity-Task-Manager-$ARCH.AppImage"
-chmod +x "$OUTPATH/Infinity-Task-Manager-$ARCH.AppImage"
+chmod +x "$OUTPATH/$OUTNAME"
