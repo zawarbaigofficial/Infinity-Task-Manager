@@ -78,9 +78,7 @@ jobs:
 
       - name: Build .rpm
         run: |
-          set -Eeuo pipefail
-          trap 'code=$?; echo "::error title=RPM build failed::$(tail -n 30 rpm.log | tr "\n" " " | sed "s/%/%25/g") (exit $code)"' ERR
-          exec > >(tee rpm.log) 2>&1
+          set -uo pipefail
           VERSION=$(grep -m1 '^version = ' Cargo.toml | cut -d'"' -f2)
           cat > infinity-task-manager.spec <<EOF
           Name: infinity-task-manager
@@ -107,7 +105,14 @@ jobs:
             --define "_topdir $PWD/rpmbuild" \
             --define "__os_install_post %{nil}" \
             --define "debug_package %{nil}" \
-            infinity-task-manager.spec
+            infinity-task-manager.spec > rpm.log 2>&1
+          code=$?
+          cat rpm.log
+          if [ "$code" -ne 0 ]; then
+            msg=$(tail -n 30 rpm.log | tr '\n' ' ' | sed 's/%/%25/g')
+            echo "::error title=RPM build failed::$msg"
+            exit "$code"
+          fi
           cp rpmbuild/RPMS/x86_64/infinity-task-manager-*.rpm Infinity-Task-Manager-x86_64.rpm
 
       - uses: actions/upload-artifact@v7
