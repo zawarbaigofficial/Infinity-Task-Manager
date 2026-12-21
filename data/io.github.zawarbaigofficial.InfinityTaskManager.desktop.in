@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Infinity Task Manager
+Exec=infinity-task-manager
+Icon=io.github.zawarbaigofficial.InfinityTaskManager
+Terminal=false
+Type=Application
+Comment=Default system monitor for Infinity Linux OS
+Categories=System;Monitor;
+StartupNotify=true
+Keywords=Task manager;Resource monitor;System monitor;Processor;Processes;Performance monitor;CPU;GPU;Disc;Disk;Memory;Network;Utilisation;Utilization;Service;Services;Service Manager;Service List;System Services;User Services;systemd;systemctl

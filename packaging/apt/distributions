@@ -1,8 +1,0 @@
-# reprepro config for the apt repo published to GitHub Pages by .github/workflows/publish-linux.yaml
-Origin: Infinity Task Manager
-Label: Infinity Task Manager
-Codename: stable
-Architectures: amd64
-Components: main
-Description: Infinity Task Manager — desktop app (infinity-task-manager) and terminal UI (itm)
-SignWith: yes

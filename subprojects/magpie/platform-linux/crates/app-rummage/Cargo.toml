@@ -1,0 +1,21 @@
+[package]
+name = "app-rummage"
+description = "Find installed and running applications on Linux"
+repository = "https://gitlab.com/infinity-task-manager-devs/app-detection.git"
+version = "1.3.0"
+edition = "2024"
+license = "MIT"
+readme = "README.md"
+
+exclude = [
+    ".idea/*",
+    "Cargo.lock",
+]
+
+[dependencies]
+log = "0.4"
+regex = "1"
+
+[dependencies.nix]
+version = "0.32"
+features = ["user", "inotify"]

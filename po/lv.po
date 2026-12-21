@@ -1,0 +1,2806 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the infinity-task-manager package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: infinity-task-manager\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-25 11:51+0200\n"
+"PO-Revision-Date: 2026-12-14 08:33+0000\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
+"Language-Team: Latvian <https://hosted.weblate.org/projects/infinity-task-manager/"
+"infinity-task-manager/lv/>\n"
+"Language: lv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 0 || n % 100 >= 11 && n % 100 <= "
+"19) ? 0 : ((n % 10 == 1 && n % 100 != 11) ? 1 : 2);\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.desktop.in:2
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:4
+msgid "Infinity Task Manager"
+msgstr "Infinity Task Manager"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.desktop.in:9
+msgid ""
+"Task manager;Resource monitor;System monitor;Processor;Processes;Performance "
+"monitor;CPU;GPU;Disc;Disk;Memory;Network;Utilisation;Utilization;Service;Services;Service "
+"Manager;Service List;System Services;User Services;systemd;systemctl"
+msgstr ""
+"Uzdevumu pārvaldnieks;Resursu pārraugs;Sistēmas "
+"pārraugs;Procesors;Procesi;Veiktspējas "
+"pārraugs;CPU;GPU;Disks;Diskdzinis;Atmiņa;Tīkls;Noslodze;Izmantojums;Pakalpojums;Pakalpojumi;Pakalpojumu "
+"pārvaldnieks;Pakalpojumu saraksts;Sistēmas pakalpojumi;Lietotāja "
+"pakalpojumi;systemd;systemctl"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:6
+msgid "Infinity Task Manager Developers"
+msgstr "Infinity Task Manager izstrādātāji"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:17
+msgid "Monitor system resource usage"
+msgstr "Sistēmas resursu lietojuma pārraudzība"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:19
+msgid ""
+"Monitor your CPU, Memory, Disk, Network and GPU usage, accompanied by a per "
+"app and process breakdown of these statistics"
+msgstr ""
+"Pārraugiet CPU, atmiņas, diska, tīkla un GPU lietojumu, kā arī šo statistiku "
+"sadalījumu pa lietotnēm un procesiem"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:20
+msgid "Features:"
+msgstr "Iespējas:"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:22
+msgid "Monitor overall or per-thread CPU usage"
+msgstr "Pārraugiet kopējo vai katra pavediena CPU lietojumu"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:23
+msgid ""
+"See system process, thread, and handle count, uptime, clock speed (base and "
+"current), cache sizes"
+msgstr ""
+"Skatiet sistēmas procesu, pavedienu un deskriptoru skaitu, darbības laiku, "
+"takts frekvenci (bāzes un pašreizējo), kešatmiņu izmērus"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:24
+msgid "Monitor RAM and Swap usage"
+msgstr "Pārraugiet RAM un maiņatmiņas lietojumu"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:25
+msgid "See a breakdown of how the memory is being used by the system"
+msgstr "Skatiet, kā sistēma izmanto atmiņu"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:26
+msgid "Monitor Disk utilization and transfer rates"
+msgstr "Pārraugiet diska noslodzi un pārsūtīšanas ātrumu"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:27
+msgid "Monitor network utilization and transfer speeds"
+msgstr "Pārraugiet tīkla noslodzi un pārsūtīšanas ātrumu"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:28
+msgid ""
+"See network interface information such as network card name, connection type "
+"(Wi-Fi or Ethernet), wireless speeds and frequency, hardware address, IP "
+"address"
+msgstr ""
+"Skatiet informāciju par tīkla saskarnēm, piemēram, tīkla kartes nosaukumu, "
+"savienojuma veidu (Wi-Fi vai Ethernet), bezvadu ātrumu un frekvenci, "
+"aparatūras adresi, IP adresi"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:31
+msgid ""
+"Monitor overall GPU usage, video encoder and decoder usage, memory usage and "
+"power consumption, powered by the popular NVTOP project"
+msgstr ""
+"Pārraugiet kopējo GPU lietojumu, video kodētāja un dekodētāja lietojumu, "
+"atmiņas lietojumu un enerģijas patēriņu — to nodrošina populārais projekts "
+"NVTOP"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:34
+msgid "Monitor system fans"
+msgstr "Pārraugiet sistēmas ventilatorus"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:35
+msgid "Monitor battery charge and see detailed battery information"
+msgstr "Pārraugiet baterijas uzlādi un skatiet sīkāku informāciju par bateriju"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:36
+msgid "See a breakdown of resource usage by app and process"
+msgstr "Skatiet resursu lietojuma sadalījumu pa lietotnēm un procesiem"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:37
+msgid "View and control system services using systemd or OpenRC"
+msgstr "Skatiet un pārvaldiet sistēmas pakalpojumus ar systemd vai OpenRC"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:38
+msgid "Supports a minified summary view for simple monitoring"
+msgstr "Atbalsta samazinātu kopsavilkuma skatu vienkāršai pārraudzībai"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:39
+msgid ""
+"Use hardware accelerated rendering for all the graphs in an effort to reduce "
+"CPU and overall resource usage"
+msgstr ""
+"Visi grafiki tiek zīmēti ar aparatūras paātrinājumu, lai samazinātu CPU un "
+"kopējo resursu lietojumu"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:43
+msgid "Limitations (there is ongoing work to overcome all of these):"
+msgstr "Ierobežojumi (notiek darbs, lai tos visus novērstu):"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:45
+msgid ""
+"Per-process network monitoring requires manual setup, see the project wiki "
+"for more information"
+msgstr ""
+"Tīkla pārraudzībai pa procesiem vajadzīga manuāla iestatīšana — sīkāka "
+"informācija projekta wiki"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:46
+msgid "Intel GPU monitoring is only supported for Broadwell and later GPUs"
+msgstr "Intel GPU pārraudzība atbalstīta tikai Broadwell un jaunākiem GPU"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:48
+msgid "Comments, suggestions, bug reports and contributions welcome"
+msgstr "Komentāri, ieteikumi, kļūdu ziņojumi un ieguldījumi ir gaidīti"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:69
+msgid "Per-thread CPU utilization and detailed processor information"
+msgstr "CPU noslodze pa pavedieniem un sīkāka informācija par procesoru"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:73
+msgid "RAM and swap usage, memory composition and memory module details"
+msgstr ""
+"RAM un maiņatmiņas lietojums, atmiņas sastāvs un sīkāka informācija par "
+"atmiņas moduļiem"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:77
+msgid "Activity, transfer rates and capacity for each storage device"
+msgstr ""
+"Aktivitāte, pārsūtīšanas ātrums un ietilpība katrai datu glabāšanas ierīcei"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:82
+msgid "Ethernet throughput, with adapter, hardware address and IP details"
+msgstr ""
+"Ethernet caurlaidspēja ar adaptera, aparatūras adreses un IP informāciju"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:86
+msgid "Wi-Fi throughput, with signal strength, frequency and IP details"
+msgstr "Wi-Fi caurlaidspēja ar signāla stiprumu, frekvenci un IP informāciju"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:90
+msgid ""
+"GPU utilization, video encoding and decoding, memory usage and power draw"
+msgstr ""
+"GPU noslodze, video kodēšana un dekodēšana, atmiņas lietojums un enerģijas "
+"patēriņš"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:94
+msgid "Fan speed and temperature history for every fan in the system"
+msgstr "Katra sistēmas ventilatora apgriezienu un temperatūras vēsture"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:98
+msgid "Resource usage broken down by running apps and processes"
+msgstr "Resursu lietojums, sadalīts pa darbojošām lietotnēm un procesiem"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:103
+msgid ""
+"System services tab, showing the list of running services and associated "
+"actions"
+msgstr ""
+"Sistēmas pakalpojumu cilne ar darbojošos pakalpojumu sarakstu un saistītajām "
+"darbībām"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:108
+msgid "The CPU page using the dark color scheme"
+msgstr "CPU lapa tumšajā krāsu shēmā"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.metainfo.xml.in:113
+msgid "The disk page using the dark color scheme"
+msgstr "Diska lapa tumšajā krāsu shēmā"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:46
+msgid "Which page is shown on application startup"
+msgstr "Kura lapa tiek rādīta, palaižot lietotni"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:51
+msgid "Interface Style"
+msgstr "Saskarnes stils"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:52
+msgid "If light or dark interface style should be used"
+msgstr "Vai lietot gaišo vai tumšo saskarnes stilu"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:58
+msgid "DEPRECATED! NO LONGER IN USE!"
+msgstr "NOVECOJIS! VAIRS NETIEK LIETOTS!"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:64
+msgid ""
+"How fast should the data be refreshed and the UI updated (in increments of "
+"50ms)"
+msgstr "Cik bieži atsvaidzināt datus un atjaunināt saskarni (ar 50 ms soli)"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:70
+msgid "How many points should be displayed on each chart?"
+msgstr "Cik punktu rādīt katrā diagrammā?"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:75
+msgid "Whether or not to use bits or bytes (default) for memory"
+msgstr "Vai atmiņai lietot bitus vai baitus (noklusējums)"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:80
+msgid "Whether or not to use base-10 or base-2 (default) for memory"
+msgstr "Vai atmiņai lietot bāzi 10 vai bāzi 2 (noklusējums)"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:85
+msgid "Whether or not to use bits or bytes (default) for drive speed + size"
+msgstr "Vai diska ātrumam un izmēram lietot bitus vai baitus (noklusējums)"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:90
+msgid ""
+"Whether or not to use base-10 or base-2 (default) for drive speed + size"
+msgstr "Vai diska ātrumam un izmēram lietot bāzi 10 vai bāzi 2 (noklusējums)"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:95
+msgid "Whether or not to use bits (default) or Bytes for network speed"
+msgstr "Vai tīkla ātrumam lietot bitus (noklusējums) vai baitus"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:100
+msgid "Whether or not to use base-10 (default) or base-2 for network speed"
+msgstr "Vai tīkla ātrumam lietot bāzi 10 (noklusējums) vai bāzi 2"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:105
+msgid ""
+"Whether to set graph max to interface max (false) or the max observed (true)"
+msgstr ""
+"Vai grafika maksimumu iestatīt pēc saskarnes maksimuma (false) vai pēc "
+"novērotā maksimuma (true)"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:110
+#: resources/ui/preferences/apps_services_page.blp:36
+msgid "Parent and child process stats are shown individually or merged upwards"
+msgstr ""
+"Vecākprocesu un bērnprocesu statistika tiek rādīta atsevišķi vai apvienota "
+"augšupējā līmenī"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:115
+msgid "Column sorting is persisted across app restarts"
+msgstr "Kolonnu kārtojums tiek saglabāts starp lietotnes palaišanām"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:120
+msgid "Column order is persisted across app restarts"
+msgstr "Kolonnu secība tiek saglabāta starp lietotnes palaišanām"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:125
+msgid ""
+"Show CPU usage for Apps and Processes scaled to the number of available cores"
+msgstr ""
+"Rādīt lietotņu un procesu CPU lietojumu, mērogotu pēc pieejamo kodolu skaita"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:130
+msgid "Show a separator between each column in the Apps view"
+msgstr "Rādīt atdalītāju starp kolonnām skatā „Lietotnes”"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:135
+msgid "Gray out values that equal zero in the Apps view"
+msgstr "Skatā „Lietotnes” rādīt pelēkas vērtības, kas vienādas ar nulli"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:140
+msgid ""
+"Show apps, processes and services as a tree, nesting child processes under "
+"their parents"
+msgstr ""
+"Rādīt lietotnes, procesus un pakalpojumus kokā, bērnprocesus ievietojot zem "
+"vecākprocesiem"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:145
+msgid "The column name by which the Apps page view is sorted"
+msgstr "Kolonnas nosaukums, pēc kuras kārtots lapas „Lietotnes” skats"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:150
+msgid "The sorting direction of the Apps page view"
+msgstr "Lapas „Lietotnes” skata kārtošanas virziens"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:155
+msgid "The order of columns in the Apps page view"
+msgstr "Kolonnu secība lapas „Lietotnes” skatā"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:160
+msgid "The column name by which the Services page view is sorted"
+msgstr "Kolonnas nosaukums, pēc kuras kārtots lapas „Pakalpojumi” skats"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:165
+msgid "The sorting direction of the Services page view"
+msgstr "Lapas „Pakalpojumi” skata kārtošanas virziens"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:170
+msgid "The order of columns in the Services page view"
+msgstr "Kolonnu secība lapas „Pakalpojumi” skatā"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:176
+msgid "Which graph is shown on the CPU performance page"
+msgstr "Kurš grafiks tiek rādīts CPU veiktspējas lapā"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:182
+msgid "Which graph is shown on the bottom graph of the CPU performance page"
+msgstr "Kurš grafiks tiek rādīts CPU veiktspējas lapas apakšējā grafikā"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:187
+msgid "Show kernel times in the CPU graphs"
+msgstr "Rādīt kodola laiku CPU grafikos"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:192
+msgid "Which page is shown on application startup, in the performance tab"
+msgstr "Kura lapa tiek rādīta cilnē „Veiktspēja”, palaižot lietotni"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:198
+msgid "Should performance graphs be smooth or jagged"
+msgstr "Vai veiktspējas grafiki ir gludi vai robaini"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:203
+msgid "Should graphs be animated"
+msgstr "Vai grafiki ir animēti"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:208
+msgid "Show CPU information by default"
+msgstr "Pēc noklusējuma rādīt CPU informāciju"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:213
+msgid "Show memory information by default"
+msgstr "Pēc noklusējuma rādīt atmiņas informāciju"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:218
+#: resources/ui/preferences/performance_page.blp:70
+msgid "Show disk information by default"
+msgstr "Pēc noklusējuma rādīt diska informāciju"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:223
+#: resources/ui/preferences/performance_page.blp:75
+msgid "Show network information by default"
+msgstr "Pēc noklusējuma rādīt tīkla informāciju"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:228
+msgid "Show wired network devices by default"
+msgstr "Pēc noklusējuma rādīt vadu tīkla ierīces"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:233
+msgid "Show wireless network devices by default"
+msgstr "Pēc noklusējuma rādīt bezvadu tīkla ierīces"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:238
+msgid "Show VPN network devices by default"
+msgstr "Pēc noklusējuma rādīt VPN tīkla ierīces"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:243
+msgid "Show virtual network devices (Docker, Multipass, Bridge) by default"
+msgstr ""
+"Pēc noklusējuma rādīt virtuālās tīkla ierīces (Docker, Multipass, tilts)"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:248
+msgid "Show other network devices (Bluetooth, InfiniBand, WWAN) by default"
+msgstr "Pēc noklusējuma rādīt citas tīkla ierīces (Bluetooth, InfiniBand, WWAN)"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:253
+#: resources/ui/preferences/performance_page.blp:103
+msgid "Show GPU information by default"
+msgstr "Pēc noklusējuma rādīt GPU informāciju"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:258
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:263
+#: resources/ui/preferences/performance_page.blp:108
+msgid "Show fan information by default"
+msgstr "Pēc noklusējuma rādīt ventilatoru informāciju"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:268
+msgid "Show the mem composition widget"
+msgstr "Rādīt atmiņas sastāva logrīku"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:273
+msgid "Show the swap graph"
+msgstr "Rādīt maiņatmiņas grafiku"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:279
+msgid "Middle Graph's Content and visibility"
+msgstr "Vidējā grafika saturs un redzamība"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:285
+msgid "Bottom Graph's Content and visibility"
+msgstr "Apakšējā grafika saturs un redzamība"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:291
+msgid "The ordering of entries in the application sidebar"
+msgstr "Ierakstu secība lietotnes sānjoslā"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:297
+msgid "Graphs that should be hidden in the application sidebar"
+msgstr "Grafiki, kas lietotnes sānjoslā jāslēpj"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:302
+msgid ""
+"Per-device visibility overrides (semicolon-separated name:show or name:hide "
+"entries)"
+msgstr ""
+"Redzamības iestatījumi katrai ierīcei (ar semikolu atdalīti ieraksti "
+"nosaukums:show vai nosaukums:hide)"
+
+#: data/io.github.zawarbaigofficial.InfinityTaskManager.gschema.xml:307
+msgid "If it's your first time running Infinity Task Manager"
+msgstr "Vai Infinity Task Manager tiek palaists pirmo reizi"
+
+#: resources/ui/apps_page/page.blp:87
+msgid "Collapse all apps and processes"
+msgstr "Sakļaut visas lietotnes un procesus"
+
+#: resources/ui/apps_page/page.blp:99 resources/ui/services_page/page.blp:106
+#: resources/ui/keyboard_shortcuts.blp:109
+#: resources/ui/keyboard_shortcuts.blp:138
+msgid "Collapse All"
+msgstr "Sakļaut visu"
+
+#: resources/ui/performance_page/disk_eject_failure_dialog.blp:25
+msgid "Failed To Eject"
+msgstr "Neizdevās izgrūst"
+
+#: resources/ui/performance_page/disk_eject_failure_row.blp:51
+msgid "Kill"
+msgstr "Nobeigt"
+
+#: resources/ui/performance_page/memory_info_tooltip.blp:31
+msgid "In Use:"
+msgstr "Lietota:"
+
+#: resources/ui/performance_page/memory_info_tooltip.blp:36
+msgid "Modified:"
+msgstr "Mainīta:"
+
+#: resources/ui/performance_page/memory_info_tooltip.blp:41
+msgid "Standby:"
+msgstr "Gaidstāvē:"
+
+#: resources/ui/performance_page/memory_info_tooltip.blp:46
+msgid "Free:"
+msgstr "Brīva:"
+
+#: resources/ui/performance_page/cpu.blp:56
+#: resources/ui/table_view/table_view.blp:53
+#: resources/ui/table_view/process_details_dialog.blp:177
+#: src/performance_page/mod.rs:1052 src/table_view/mod.rs:857
+msgid "CPU"
+msgstr "CPU"
+
+#: resources/ui/performance_page/cpu.blp:75
+#: resources/ui/performance_page/gpu.blp:73
+msgid "Utilization over "
+msgstr "Noslodze, "
+
+#: resources/ui/performance_page/cpu.blp:90
+#: resources/ui/performance_page/gpu.blp:87
+#: resources/ui/performance_page/gpu.blp:135
+#: resources/ui/performance_page/battery.blp:136
+#: src/performance_page/battery.rs:378 src/performance_page/gpu.rs:1113
+msgid "100%"
+msgstr "100%"
+
+#: resources/ui/performance_page/cpu.blp:167
+msgid "Change _Top Graph To"
+msgstr "Mainīt _augšējo grafiku uz"
+
+#: resources/ui/performance_page/cpu.blp:170
+msgid "Overall U_tilization"
+msgstr "Kopējā _noslodze"
+
+#: resources/ui/performance_page/cpu.blp:175
+msgid "Logical _Processors"
+msgstr "Loģiskie _procesori"
+
+#: resources/ui/performance_page/cpu.blp:180
+msgid "_All Threads"
+msgstr "_Visi pavedieni"
+
+#: resources/ui/performance_page/cpu.blp:185
+msgid "All Threads _Stacked"
+msgstr "Visi pavedieni _sakrauti"
+
+#: resources/ui/performance_page/cpu.blp:191
+msgid "Change B_ottom Graph To"
+msgstr "Mainīt a_pakšējo grafiku uz"
+
+#: resources/ui/performance_page/cpu.blp:194
+#: resources/ui/performance_page/gpu.blp:219
+#: resources/ui/performance_page/gpu.blp:253
+msgid "_Power Draw"
+msgstr "_Enerģijas patēriņš"
+
+#: resources/ui/performance_page/cpu.blp:199
+#: resources/ui/performance_page/gpu.blp:229
+#: resources/ui/performance_page/gpu.blp:263
+msgid "_Temperature"
+msgstr "_Temperatūra"
+
+#: resources/ui/performance_page/cpu.blp:204
+msgid "_Clock Speed"
+msgstr "Takts _frekvence"
+
+#: resources/ui/performance_page/cpu.blp:209
+#: resources/ui/performance_page/gpu.blp:234
+#: resources/ui/performance_page/gpu.blp:268
+msgid "_None"
+msgstr "_Nekas"
+
+#: resources/ui/performance_page/cpu.blp:215
+msgid "Show Kernel Times"
+msgstr "Rādīt kodola laiku"
+
+#: resources/ui/performance_page/cpu.blp:222
+#: resources/ui/performance_page/disk.blp:180
+#: resources/ui/performance_page/fan.blp:151
+#: resources/ui/performance_page/gpu.blp:276
+#: resources/ui/performance_page/memory.blp:206
+#: resources/ui/performance_page/network.blp:104
+#: resources/ui/performance_page/battery.blp:162
+msgid "Graph _Summary View"
+msgstr "_Grafiku kopsavilkums"
+
+#: resources/ui/performance_page/cpu.blp:227
+#: resources/ui/performance_page/disk.blp:185
+#: resources/ui/performance_page/fan.blp:156
+#: resources/ui/performance_page/gpu.blp:282
+#: resources/ui/performance_page/memory.blp:211
+#: resources/ui/performance_page/network.blp:109
+#: resources/ui/performance_page/battery.blp:167
+msgid "_View"
+msgstr "_Skats"
+
+#: resources/ui/performance_page/cpu.blp:230
+#: resources/ui/performance_page/disk.blp:188
+#: resources/ui/performance_page/fan.blp:159
+#: resources/ui/performance_page/gpu.blp:285
+#: resources/ui/performance_page/memory.blp:214
+#: resources/ui/performance_page/network.blp:112
+#: resources/ui/performance_page/battery.blp:170
+msgid "CP_U"
+msgstr "CP_U"
+
+#: resources/ui/performance_page/cpu.blp:235
+#: resources/ui/performance_page/disk.blp:193
+#: resources/ui/performance_page/fan.blp:164
+#: resources/ui/performance_page/gpu.blp:290
+#: resources/ui/performance_page/memory.blp:219
+#: resources/ui/performance_page/network.blp:117
+#: resources/ui/performance_page/battery.blp:175
+msgid "_Memory"
+msgstr "_Atmiņa"
+
+#: resources/ui/performance_page/cpu.blp:240
+#: resources/ui/performance_page/disk.blp:198
+#: resources/ui/performance_page/fan.blp:169
+#: resources/ui/performance_page/gpu.blp:295
+#: resources/ui/performance_page/memory.blp:224
+#: resources/ui/performance_page/network.blp:122
+#: resources/ui/performance_page/battery.blp:180
+msgid "_Drive"
+msgstr "_Dzinis"
+
+#: resources/ui/performance_page/cpu.blp:245
+#: resources/ui/performance_page/disk.blp:203
+#: resources/ui/performance_page/fan.blp:174
+#: resources/ui/performance_page/gpu.blp:300
+#: resources/ui/performance_page/memory.blp:229
+#: resources/ui/performance_page/network.blp:127
+#: resources/ui/performance_page/battery.blp:185
+msgid "_Network"
+msgstr "_Tīkls"
+
+#: resources/ui/performance_page/cpu.blp:250
+#: resources/ui/performance_page/disk.blp:208
+#: resources/ui/performance_page/fan.blp:179
+#: resources/ui/performance_page/gpu.blp:305
+#: resources/ui/performance_page/memory.blp:234
+#: resources/ui/performance_page/network.blp:132
+#: resources/ui/performance_page/battery.blp:190
+msgid "_GPU"
+msgstr "_GPU"
+
+#: resources/ui/performance_page/cpu.blp:255
+#: resources/ui/performance_page/disk.blp:213
+#: resources/ui/performance_page/fan.blp:184
+#: resources/ui/performance_page/gpu.blp:310
+#: resources/ui/performance_page/memory.blp:239
+#: resources/ui/performance_page/network.blp:137
+#: resources/ui/performance_page/battery.blp:195
+msgid "_Fan"
+msgstr "_Ventilators"
+
+#: resources/ui/performance_page/cpu.blp:260
+#: resources/ui/performance_page/disk.blp:218
+#: resources/ui/performance_page/fan.blp:189
+#: resources/ui/performance_page/gpu.blp:315
+#: resources/ui/performance_page/memory.blp:244
+#: resources/ui/performance_page/network.blp:142
+#: resources/ui/performance_page/battery.blp:200
+msgid "_Battery"
+msgstr "_Baterija"
+
+#: resources/ui/performance_page/cpu.blp:268
+#: resources/ui/performance_page/disk.blp:226
+#: resources/ui/performance_page/fan.blp:197
+#: resources/ui/performance_page/gpu.blp:323
+#: resources/ui/performance_page/memory.blp:252
+#: resources/ui/performance_page/network.blp:155
+#: resources/ui/performance_page/battery.blp:208
+msgid "_Copy"
+msgstr "_Kopēt"
+
+#: resources/ui/performance_page/disk.blp:66
+msgid "Show SMART Data"
+msgstr "Rādīt SMART datus"
+
+#: resources/ui/performance_page/disk.blp:77
+msgid "Eject Disk"
+msgstr "Izgrūst disku"
+
+#: resources/ui/performance_page/disk.blp:100
+msgid "Active time over "
+msgstr "Aktīvais laiks, "
+
+#: resources/ui/performance_page/disk.blp:140
+#: resources/ui/performance_page/network.blp:62
+msgid "Throughput over "
+msgstr "Caurlaidspēja, "
+
+#: resources/ui/performance_page/fan.blp:62
+msgid "Fan speed over "
+msgstr "Ventilatora apgriezieni, "
+
+#: resources/ui/performance_page/fan.blp:109 src/performance_page/cpu.rs:1052
+#: src/performance_page/gpu.rs:1129
+msgid "Temperature over "
+msgstr "Temperatūra, "
+
+#: resources/ui/performance_page/fan_details.blp:59
+msgid "Fan Speed"
+msgstr "Ventilatora apgriezieni"
+
+#: resources/ui/performance_page/fan_details.blp:99
+msgid "PWM Percentage"
+msgstr "PWM procenti"
+
+#: resources/ui/performance_page/fan_details.blp:127
+msgid "Current Temperature"
+msgstr "Pašreizējā temperatūra"
+
+#: resources/ui/performance_page/gpu.blp:119 src/performance_page/gpu.rs:1112
+msgid "Video encode/decode utilization over "
+msgstr "Video kodēšanas/dekodēšanas noslodze, "
+
+#: resources/ui/performance_page/gpu.blp:161
+#: resources/ui/performance_page/memory.blp:77 src/performance_page/gpu.rs:1119
+msgid "Memory usage over "
+msgstr "Atmiņas lietojums, "
+
+#: resources/ui/performance_page/gpu.blp:206
+msgid "Change Middle Graph To"
+msgstr "Mainīt vidējo grafiku uz"
+
+#: resources/ui/performance_page/gpu.blp:209
+#: resources/ui/performance_page/gpu.blp:243
+msgid "_Encode/_Decode"
+msgstr "_Kodēšana/dekodēšana"
+
+#: resources/ui/performance_page/gpu.blp:214
+#: resources/ui/performance_page/gpu.blp:248
+msgid "_Memory Usage"
+msgstr "_Atmiņas lietojums"
+
+#: resources/ui/performance_page/gpu.blp:224
+#: resources/ui/performance_page/gpu.blp:258
+msgid "_Clock Speeds"
+msgstr "_Takts frekvences"
+
+#: resources/ui/performance_page/gpu.blp:240
+msgid "Change Bottom Graph To"
+msgstr "Mainīt apakšējo grafiku uz"
+
+#: resources/ui/performance_page/memory.blp:41
+#: resources/ui/table_view/table_view.blp:59
+#: resources/ui/table_view/process_details_dialog.blp:202
+#: src/performance_page/mod.rs:1122 src/table_view/mod.rs:878
+msgid "Memory"
+msgstr "Atmiņa"
+
+#: resources/ui/performance_page/memory.blp:123
+msgid "Swap usage over "
+msgstr "Maiņatmiņas lietojums, "
+
+#: resources/ui/performance_page/memory.blp:171
+msgid "Memory composition"
+msgstr "Atmiņas sastāvs"
+
+#: resources/ui/performance_page/memory.blp:195
+msgid "Show Memory Composition"
+msgstr "Rādīt atmiņas sastāvu"
+
+#: resources/ui/performance_page/memory.blp:199
+msgid "Show Swap Usage"
+msgstr "Rādīt maiņatmiņas lietojumu"
+
+#: resources/ui/performance_page/memory_details.blp:58
+msgid "In use"
+msgstr "Lietota"
+
+#: resources/ui/performance_page/memory_details.blp:91
+msgid "Available"
+msgstr "Pieejama"
+
+#: resources/ui/performance_page/memory_details.blp:136
+msgid "Standby"
+msgstr "Gaidstāvē"
+
+#: resources/ui/performance_page/memory_details.blp:170
+msgid "Modified"
+msgstr "Mainīta"
+
+#: resources/ui/performance_page/memory_details.blp:204
+msgid "Cached"
+msgstr "Kešatmiņā"
+
+#: resources/ui/performance_page/memory_details.blp:238
+msgid "Committed"
+msgstr "Piešķirta"
+
+#: resources/ui/performance_page/memory_details.blp:273
+msgid "Swap used"
+msgstr "Maiņatmiņa lietota"
+
+#: resources/ui/performance_page/memory_details.blp:308
+msgid "Swap available"
+msgstr "Maiņatmiņa pieejama"
+
+#: resources/ui/performance_page/memory_details.blp:343
+msgid "Compressed"
+msgstr "Saspiesta"
+
+#: resources/ui/performance_page/memory_details.blp:375
+msgid "Savings"
+msgstr "Ietaupījums"
+
+#: resources/ui/performance_page/memory_details.blp:402
+msgid "Speed:"
+msgstr "Ātrums:"
+
+#: resources/ui/performance_page/memory_details.blp:419
+msgid "Slots used:"
+msgstr "Izmantotās ligzdas:"
+
+#: resources/ui/performance_page/memory_details.blp:436
+msgid "Form factor:"
+msgstr "Formas faktors:"
+
+#: resources/ui/performance_page/memory_details.blp:453
+#: resources/ui/performance_page/disk_details.blp:318
+#: resources/ui/performance_page/battery_details.blp:280
+msgid "Type:"
+msgstr "Tips:"
+
+#: resources/ui/performance_page/network.blp:148
+msgid "Network Se_ttings"
+msgstr "Tīkla _iestatījumi"
+
+#: resources/ui/performance_page/network_details.blp:63
+msgid "Receive"
+msgstr "Saņemšana"
+
+#: resources/ui/performance_page/network_details.blp:105
+msgid "Send"
+msgstr "Sūtīšana"
+
+#: resources/ui/performance_page/network_details.blp:138
+msgid "Total Received"
+msgstr "Kopā saņemts"
+
+#: resources/ui/performance_page/network_details.blp:171
+msgid "Total Sent"
+msgstr "Kopā nosūtīts"
+
+#: resources/ui/performance_page/network_details.blp:202
+msgid "Interface name:"
+msgstr "Saskarnes nosaukums:"
+
+#: resources/ui/performance_page/network_details.blp:219
+msgid "Connection type:"
+msgstr "Savienojuma veids:"
+
+#: resources/ui/performance_page/network_details.blp:234
+msgid "Connection status:"
+msgstr "Savienojuma statuss:"
+
+#: resources/ui/performance_page/network_details.blp:252
+msgid "SSID:"
+msgstr "SSID:"
+
+#: resources/ui/performance_page/network_details.blp:271
+msgid "Signal strength:"
+msgstr "Signāla stiprums:"
+
+#: resources/ui/performance_page/network_details.blp:290
+msgid "Maximum Bitrate:"
+msgstr "Maksimālais bitu ātrums:"
+
+#: resources/ui/performance_page/network_details.blp:309
+msgid "Frequency:"
+msgstr "Frekvence:"
+
+#: resources/ui/performance_page/network_details.blp:328
+msgid "Temperature:"
+msgstr "Temperatūra:"
+
+#: resources/ui/performance_page/network_details.blp:345
+msgid "Hardware address:"
+msgstr "Aparatūras adrese:"
+
+#: resources/ui/performance_page/network_details.blp:505
+msgid "IPv4 address:"
+msgstr "IPv4 adrese:"
+
+#: resources/ui/performance_page/network_details.blp:534
+msgid "IPv6 address:"
+msgstr "IPv6 adrese:"
+
+#: resources/ui/performance_page/disk_smart_data_dialog.blp:33
+msgid "Smart Data"
+msgstr "SMART dati"
+
+#: resources/ui/performance_page/disk_smart_data_dialog.blp:57
+msgid "Last Updated:"
+msgstr "Kopš atjaunināšanas:"
+
+#: resources/ui/performance_page/disk_smart_data_dialog.blp:69
+msgid "Powered On:"
+msgstr "Ieslēgts:"
+
+#: resources/ui/performance_page/disk_smart_data_dialog.blp:81
+msgid "Drive Health:"
+msgstr "Diska veselība:"
+
+#: resources/ui/performance_page/disk_smart_data_dialog.blp:93
+msgid "SMART Test Status:"
+msgstr "SMART testa statuss:"
+
+#: resources/ui/performance_page/disk_smart_data_dialog.blp:108
+#: resources/ui/performance_page/disk_smart_data_dialog.blp:133
+msgid "Attribute"
+msgstr "Atribūts"
+
+#: resources/ui/performance_page/disk_smart_data_dialog.blp:115
+#: resources/ui/performance_page/disk_smart_data_dialog.blp:140
+msgid "Value"
+msgstr "Vērtība"
+
+#: resources/ui/performance_page/disk_smart_data_dialog.blp:127
+msgid "ID"
+msgstr "ID"
+
+#: resources/ui/performance_page/disk_smart_data_dialog.blp:146
+msgid "Normalized"
+msgstr "Normalizēta"
+
+#: resources/ui/performance_page/disk_smart_data_dialog.blp:152
+msgid "Threshold"
+msgstr "Slieksnis"
+
+#: resources/ui/performance_page/disk_smart_data_dialog.blp:158
+msgid "Worst"
+msgstr "Sliktākā"
+
+#: resources/ui/performance_page/disk_smart_data_dialog.blp:164
+#: resources/ui/table_view/process_details_dialog.blp:113
+msgid "Type"
+msgstr "Tips"
+
+#: resources/ui/performance_page/disk_smart_data_dialog.blp:170
+msgid "Updates"
+msgstr "Atjaunināšana"
+
+#: resources/ui/performance_page/disk_smart_data_dialog.blp:176
+msgid "Assessment"
+msgstr "Vērtējums"
+
+#: resources/ui/performance_page/gpu_details.blp:51
+#: resources/ui/performance_page/cpu_details.blp:46
+msgid "Utilization"
+msgstr "Noslodze"
+
+#: resources/ui/performance_page/gpu_details.blp:92
+msgid "Clock Speed"
+msgstr "Takts frekvence"
+
+#: resources/ui/performance_page/gpu_details.blp:146
+#: resources/ui/performance_page/cpu_details.blp:106
+msgid "Power Draw"
+msgstr "Enerģijas patēriņš"
+
+#: resources/ui/performance_page/gpu_details.blp:211
+#: src/performance_page/gpu.rs:807
+msgid "Memory Usage"
+msgstr "Atmiņas lietojums"
+
+#: resources/ui/performance_page/gpu_details.blp:282
+#: src/performance_page/gpu.rs:861
+msgid "Shared Memory Usage"
+msgstr "Koplietojamās atmiņas lietojums"
+
+#: resources/ui/performance_page/gpu_details.blp:353
+msgid "Memory Speed"
+msgstr "Atmiņas ātrums"
+
+#: resources/ui/performance_page/gpu_details.blp:425
+msgid "Video encode"
+msgstr "Video kodēšana"
+
+#: resources/ui/performance_page/gpu_details.blp:472
+msgid "Video decode"
+msgstr "Video dekodēšana"
+
+#: resources/ui/performance_page/gpu_details.blp:503
+#: resources/ui/performance_page/cpu_details.blp:227
+msgid "Temperature"
+msgstr "Temperatūra"
+
+#: resources/ui/performance_page/gpu_details.blp:542
+msgid "OpenGL version:"
+msgstr "OpenGL versija:"
+
+#: resources/ui/performance_page/gpu_details.blp:559
+msgid "Vulkan version:"
+msgstr "Vulkan versija:"
+
+#: resources/ui/performance_page/gpu_details.blp:578
+msgid "PCI Express speed:"
+msgstr "PCI Express ātrums:"
+
+#: resources/ui/performance_page/gpu_details.blp:597
+msgid "Max PCI Express speed:"
+msgstr "Maks. PCI Express ātrums:"
+
+#: resources/ui/performance_page/gpu_details.blp:614
+msgid "Device address:"
+msgstr "Ierīces adrese:"
+
+#: resources/ui/performance_page/disk_smart_failure_dialog.blp:25
+msgid "Failed To Get SMART Data"
+msgstr "Neizdevās iegūt SMART datus"
+
+#: resources/ui/performance_page/disk_smart_failure_dialog.blp:31
+msgid ""
+"There was a problem fetching SMART data. Try running from the command line "
+"to get more information."
+msgstr ""
+"Iegūstot SMART datus, radās problēma. Lai iegūtu vairāk informācijas, "
+"mēģiniet palaist no komandrindas."
+
+#: resources/ui/performance_page/disk_details.blp:62
+msgid "Read speed"
+msgstr "Lasīšanas ātrums"
+
+#: resources/ui/performance_page/disk_details.blp:104
+msgid "Write speed"
+msgstr "Rakstīšanas ātrums"
+
+#: resources/ui/performance_page/disk_details.blp:137
+msgid "Total Read"
+msgstr "Kopā nolasīts"
+
+#: resources/ui/performance_page/disk_details.blp:170
+msgid "Total Written"
+msgstr "Kopā ierakstīts"
+
+#: resources/ui/performance_page/disk_details.blp:203
+msgid "Active time"
+msgstr "Aktīvais laiks"
+
+#: resources/ui/performance_page/disk_details.blp:236
+msgid "Avg. response time"
+msgstr "Vid. atbildes laiks"
+
+#: resources/ui/performance_page/disk_details.blp:267
+#: resources/ui/performance_page/battery_details.blp:336
+msgid "Capacity:"
+msgstr "Ietilpība:"
+
+#: resources/ui/performance_page/disk_details.blp:284
+msgid "Formatted:"
+msgstr "Formatēts:"
+
+#: resources/ui/performance_page/disk_details.blp:301
+msgid "System disk:"
+msgstr "Sistēmas disks:"
+
+#: resources/ui/performance_page/disk_details.blp:337
+msgid "WWN:"
+msgstr "WWN:"
+
+#: resources/ui/performance_page/disk_details.blp:356
+#: resources/ui/performance_page/battery_details.blp:261
+msgid "Serial:"
+msgstr "Sērijas numurs:"
+
+#: resources/ui/performance_page/disk_details.blp:375
+msgid "Rotation Rate"
+msgstr "Rotācijas ātrums"
+
+#: resources/ui/performance_page/disk_details.blp:496
+msgid "Partitions"
+msgstr "Nodalījumi"
+
+#: resources/ui/performance_page/cpu_details.blp:72
+msgid "Speed"
+msgstr "Ātrums"
+
+#: resources/ui/performance_page/cpu_details.blp:133 src/apps_page/mod.rs:92
+msgid "Processes"
+msgstr "Procesi"
+
+#: resources/ui/performance_page/cpu_details.blp:156
+msgid "Threads"
+msgstr "Pavedieni"
+
+#: resources/ui/performance_page/cpu_details.blp:179
+msgid "Handles"
+msgstr "Deskriptori"
+
+#: resources/ui/performance_page/cpu_details.blp:203
+msgid "Up time"
+msgstr "Darbības laiks"
+
+#: resources/ui/performance_page/cpu_details.blp:251
+msgid "Base Speed:"
+msgstr "Bāzes frekvence:"
+
+#: resources/ui/performance_page/cpu_details.blp:266
+msgid "Sockets:"
+msgstr "Ligzdas:"
+
+#: resources/ui/performance_page/cpu_details.blp:281
+msgid "Virtual processors:"
+msgstr "Virtuālie procesori:"
+
+#: resources/ui/performance_page/cpu_details.blp:296
+msgid "Virtualization:"
+msgstr "Virtualizācija:"
+
+#: resources/ui/performance_page/cpu_details.blp:311
+msgid "Virtual machine:"
+msgstr "Virtuālā mašīna:"
+
+#: resources/ui/performance_page/cpu_details.blp:326
+msgid "L1 cache:"
+msgstr "L1 kešatmiņa:"
+
+#: resources/ui/performance_page/cpu_details.blp:341
+msgid "L2 cache:"
+msgstr "L2 kešatmiņa:"
+
+#: resources/ui/performance_page/cpu_details.blp:356
+msgid "L3 cache:"
+msgstr "L3 kešatmiņa:"
+
+#: resources/ui/performance_page/cpu_details.blp:371
+msgid "Cpufreq driver:"
+msgstr "Cpufreq draiveris:"
+
+#: resources/ui/performance_page/cpu_details.blp:386
+msgid "Cpufreq governor:"
+msgstr "Cpufreq regulators:"
+
+#: resources/ui/performance_page/cpu_details.blp:401
+msgid "Power preference:"
+msgstr "Enerģijas preference:"
+
+#: resources/ui/performance_page/battery.blp:43
+#: src/performance_page/battery.rs:421 src/performance_page/battery.rs:1064
+#: src/performance_page/mod.rs:1579 src/performance_page/mod.rs:2147
+msgid "Battery"
+msgstr "Baterija"
+
+#: resources/ui/performance_page/battery.blp:62
+msgid "Power input over "
+msgstr "Ievades jauda, "
+
+#: resources/ui/performance_page/battery.blp:106
+msgid "Power Output"
+msgstr "Izejas jauda"
+
+#: resources/ui/performance_page/battery.blp:125
+msgid "Battery Charge over past week"
+msgstr "Baterijas uzlāde pēdējā nedēļā"
+
+#: resources/ui/performance_page/battery_details.blp:54
+msgid "Percentage"
+msgstr "Procenti"
+
+#: resources/ui/performance_page/battery_details.blp:78
+msgid "Energy"
+msgstr "Enerģija"
+
+#: resources/ui/performance_page/battery_details.blp:112
+msgid "Voltage"
+msgstr "Spriegums"
+
+#: resources/ui/performance_page/battery_details.blp:136
+msgid "Power"
+msgstr "Jauda"
+
+#: resources/ui/performance_page/battery_details.blp:166
+#: resources/ui/table_view/service_details_dialog.blp:59
+msgid "State"
+msgstr "Stāvoklis"
+
+#: resources/ui/performance_page/battery_details.blp:222
+msgid "Charge Cycles"
+msgstr "Uzlādes cikli"
+
+#: resources/ui/performance_page/battery_details.blp:299
+msgid "Powering System:"
+msgstr "Baro sistēmu:"
+
+#: resources/ui/performance_page/battery_details.blp:317
+msgid "Technology:"
+msgstr "Tehnoloģija:"
+
+#: resources/ui/performance_page/battery_details.blp:354
+msgid "Energy Empty:"
+msgstr "Enerģija tukšai:"
+
+#: resources/ui/performance_page/battery_details.blp:372
+msgid "Energy Full:"
+msgstr "Enerģija pilnai:"
+
+#: resources/ui/performance_page/battery_details.blp:390
+msgid "Energy Full (design):"
+msgstr "Enerģija pilnai (projektētā):"
+
+#: resources/ui/performance_page/battery_details.blp:408
+msgid "Voltage min (design):"
+msgstr "Min. spriegums (projektētais):"
+
+#: resources/ui/performance_page/battery_details.blp:426
+msgid "Voltage max (design):"
+msgstr "Maks. spriegums (projektētais):"
+
+#: resources/ui/performance_page/battery_details.blp:444
+msgid "Charge Threshold:"
+msgstr "Uzlādes slieksnis:"
+
+#: resources/ui/performance_page/battery_details.blp:462
+msgid "Charge Start Threshold:"
+msgstr "Uzlādes sākuma slieksnis:"
+
+#: resources/ui/performance_page/battery_details.blp:480
+msgid "Charge End Threshold:"
+msgstr "Uzlādes beigu slieksnis:"
+
+#: resources/ui/preferences/apps_services_page.blp:25
+msgid "Apps & Services"
+msgstr "Lietotnes un pakalpojumi"
+
+#: resources/ui/preferences/apps_services_page.blp:30
+msgid "Tree View"
+msgstr "Koka skats"
+
+#: resources/ui/preferences/apps_services_page.blp:31
+msgid "Nest child processes under their parent app, process or service"
+msgstr ""
+"Ievietot bērnprocesus zem to vecāka — lietotnes, procesa vai pakalpojuma"
+
+#: resources/ui/preferences/apps_services_page.blp:35
+msgid "Merge Process Stats"
+msgstr "Apvienot procesu statistiku"
+
+#: resources/ui/preferences/apps_services_page.blp:40
+msgid "Remember Sorting"
+msgstr "Atcerēties kārtojumu"
+
+#: resources/ui/preferences/apps_services_page.blp:41
+msgid "Persist sorting by column across app restarts"
+msgstr "Saglabāt kārtojumu pēc kolonnas starp lietotnes palaišanām"
+
+#: resources/ui/preferences/apps_services_page.blp:45
+msgid "Remember Column Order"
+msgstr "Atcerēties kolonnu secību"
+
+#: resources/ui/preferences/apps_services_page.blp:46
+msgid "Persist the order of the columns, across app restarts"
+msgstr "Saglabāt kolonnu secību starp lietotnes palaišanām"
+
+#: resources/ui/preferences/apps_services_page.blp:50
+msgid "Scale CPU Usage to Core Count"
+msgstr "Mērogot CPU lietojumu pēc kodolu skaita"
+
+#: resources/ui/preferences/apps_services_page.blp:51
+msgid "Show CPU usage scaled to the number of available cores"
+msgstr "Rādīt CPU lietojumu, mērogotu pēc pieejamo kodolu skaita"
+
+#: resources/ui/preferences/apps_services_page.blp:55
+msgid "Show Column Separators"
+msgstr "Rādīt kolonnu atdalītājus"
+
+#: resources/ui/preferences/apps_services_page.blp:56
+msgid "Show a separator between each column"
+msgstr "Rādīt atdalītāju starp kolonnām"
+
+#: resources/ui/preferences/apps_services_page.blp:60
+msgid "Grey Out Zeroes"
+msgstr "Rādīt nulles pelēkas"
+
+#: resources/ui/preferences/apps_services_page.blp:61
+msgid "Gray out values that equal zero"
+msgstr "Rādīt pelēkas vērtības, kas vienādas ar nulli"
+
+#: resources/ui/preferences/general_page.blp:25
+msgid "General"
+msgstr "Vispārīgi"
+
+#: resources/ui/preferences/general_page.blp:30
+msgid "Update Interval"
+msgstr "Atjaunināšanas intervāls"
+
+#: resources/ui/preferences/general_page.blp:31
+msgid "In seconds"
+msgstr "Sekundēs"
+
+#: resources/ui/preferences/performance_page.blp:25
+#: resources/ui/keyboard_shortcuts.blp:82
+msgid "Performance Page"
+msgstr "Veiktspējas lapa"
+
+#: resources/ui/preferences/performance_page.blp:29
+msgid "Graph Settings"
+msgstr "Grafiku iestatījumi"
+
+#: resources/ui/preferences/performance_page.blp:32
+msgid "Data Points"
+msgstr "Datu punkti"
+
+#: resources/ui/preferences/performance_page.blp:50
+msgid "Smooth Graphs"
+msgstr "Gludi grafiki"
+
+#: resources/ui/preferences/performance_page.blp:51
+msgid "Draw graphs as smooth line instead of jagged line"
+msgstr "Zīmēt grafikus ar gludu, nevis robainu līniju"
+
+#: resources/ui/preferences/performance_page.blp:55
+msgid "Sliding Graphs"
+msgstr "Slīdoši grafiki"
+
+#: resources/ui/preferences/performance_page.blp:56
+msgid "Animate graphs (may negatively impact performance)"
+msgstr "Animēt grafikus (var pasliktināt veiktspēju)"
+
+#: resources/ui/preferences/performance_page.blp:60
+msgid "Scale Network Graphs Dynamically"
+msgstr "Dinamiski mērogot tīkla grafikus"
+
+#: resources/ui/preferences/performance_page.blp:61
+msgid ""
+"Set network graph to scale dynamically with actual usage or with channel max "
+"speed"
+msgstr ""
+"Mērogot tīkla grafiku dinamiski pēc faktiskā lietojuma vai pēc kanāla "
+"maksimālā ātruma"
+
+#: resources/ui/preferences/performance_page.blp:66 resources/ui/window.blp:61
+msgid "Devices"
+msgstr "Ierīces"
+
+#: resources/ui/preferences/performance_page.blp:69
+msgid "Show Disk Information"
+msgstr "Rādīt diska informāciju"
+
+#: resources/ui/preferences/performance_page.blp:74
+msgid "Show Network Information"
+msgstr "Rādīt tīkla informāciju"
+
+#: resources/ui/preferences/performance_page.blp:79
+msgid "Wired"
+msgstr "Vadu"
+
+#: resources/ui/preferences/performance_page.blp:83
+msgid "Wireless"
+msgstr "Bezvadu"
+
+#: resources/ui/preferences/performance_page.blp:87
+msgid "VPN"
+msgstr "VPN"
+
+#: resources/ui/preferences/performance_page.blp:91
+msgid "Virtual"
+msgstr "Virtuālās"
+
+#: resources/ui/preferences/performance_page.blp:92
+msgid "Docker, Multipass, Bridge"
+msgstr "Docker, Multipass, tilts"
+
+#: resources/ui/preferences/performance_page.blp:96
+msgid "Other"
+msgstr "Citas"
+
+#: resources/ui/preferences/performance_page.blp:97
+msgid "Bluetooth, InfiniBand, WWAN"
+msgstr "Bluetooth, InfiniBand, WWAN"
+
+#: resources/ui/preferences/performance_page.blp:102
+msgid "Show GPU Information"
+msgstr "Rādīt GPU informāciju"
+
+#: resources/ui/preferences/performance_page.blp:107
+msgid "Show Fan Information"
+msgstr "Rādīt ventilatoru informāciju"
+
+#: resources/ui/preferences/performance_page.blp:112
+msgid "Show Battery Information"
+msgstr "Rādīt baterijas informāciju"
+
+#: resources/ui/preferences/performance_page.blp:113
+msgid "Show battery information by default"
+msgstr "Pēc noklusējuma rādīt baterijas informāciju"
+
+#: resources/ui/preferences/units_page.blp:25
+msgid "Units"
+msgstr "Mērvienības"
+
+#: resources/ui/preferences/units_page.blp:30
+msgid "Memory Usage Unit"
+msgstr "Atmiņas lietojuma mērvienība"
+
+#: resources/ui/preferences/units_page.blp:37
+msgid "Use Bytes as a Unit of Measurement for Memory"
+msgstr "Lietot baitus kā atmiņas mērvienību"
+
+#: resources/ui/preferences/units_page.blp:38
+#: resources/ui/preferences/units_page.blp:76
+#: resources/ui/preferences/units_page.blp:114
+msgid "Bytes"
+msgstr "Baiti"
+
+#: resources/ui/preferences/units_page.blp:42
+msgid "Use Bits as a Unit of Measurement for Memory"
+msgstr "Lietot bitus kā atmiņas mērvienību"
+
+#: resources/ui/preferences/units_page.blp:43
+#: resources/ui/preferences/units_page.blp:81
+#: resources/ui/preferences/units_page.blp:119
+msgid "Bits"
+msgstr "Biti"
+
+#: resources/ui/preferences/units_page.blp:49
+msgid "Memory Usage Base"
+msgstr "Atmiņas lietojuma bāze"
+
+#: resources/ui/preferences/units_page.blp:56
+msgid "Use Base 10 for Memory"
+msgstr "Atmiņai lietot bāzi 10"
+
+#: resources/ui/preferences/units_page.blp:57
+#: resources/ui/preferences/units_page.blp:95
+#: resources/ui/preferences/units_page.blp:133
+msgid "Base 10"
+msgstr "Bāze 10"
+
+#: resources/ui/preferences/units_page.blp:61
+msgid "Use Base 2 for Memory"
+msgstr "Atmiņai lietot bāzi 2"
+
+#: resources/ui/preferences/units_page.blp:62
+#: resources/ui/preferences/units_page.blp:100
+#: resources/ui/preferences/units_page.blp:138
+msgid "Base 2"
+msgstr "Bāze 2"
+
+#: resources/ui/preferences/units_page.blp:68
+msgid "Drive Usage Unit"
+msgstr "Diska lietojuma mērvienība"
+
+#: resources/ui/preferences/units_page.blp:75
+msgid "Use Bytes as a Unit of Measurement for Disk Drives"
+msgstr "Lietot baitus kā disku mērvienību"
+
+#: resources/ui/preferences/units_page.blp:80
+msgid "Use Bits as a Unit of Measurement for Disk Drives"
+msgstr "Lietot bitus kā disku mērvienību"
+
+#: resources/ui/preferences/units_page.blp:87
+msgid "Drive Usage Base"
+msgstr "Diska lietojuma bāze"
+
+#: resources/ui/preferences/units_page.blp:94
+msgid "Use Base 10 for Disk Drives"
+msgstr "Diskiem lietot bāzi 10"
+
+#: resources/ui/preferences/units_page.blp:99
+msgid "Use Base 2 for Disk Drives"
+msgstr "Diskiem lietot bāzi 2"
+
+#: resources/ui/preferences/units_page.blp:106
+msgid "Network Usage Unit"
+msgstr "Tīkla lietojuma mērvienība"
+
+#: resources/ui/preferences/units_page.blp:113
+msgid "Use Bytes as a Unit of Measurement for Network Interfaces"
+msgstr "Lietot baitus kā tīkla saskarņu mērvienību"
+
+#: resources/ui/preferences/units_page.blp:118
+msgid "Use Bits as a Unit of Measurement for Network Interfaces"
+msgstr "Lietot bitus kā tīkla saskarņu mērvienību"
+
+#: resources/ui/preferences/units_page.blp:125
+msgid "Network Usage Base"
+msgstr "Tīkla lietojuma bāze"
+
+#: resources/ui/preferences/units_page.blp:132
+msgid "Use Base 10 for Network Interfaces"
+msgstr "Tīkla saskarnēm lietot bāzi 10"
+
+#: resources/ui/preferences/units_page.blp:137
+msgid "Use Base 2 for Network Interfaces"
+msgstr "Tīkla saskarnēm lietot bāzi 2"
+
+#: resources/ui/services_page/page.blp:96
+msgid "Collapse all expanded services"
+msgstr "Sakļaut visus izvērstos pakalpojumus"
+
+#: resources/ui/services_page/page.blp:135
+msgid "Filter running processes"
+msgstr "Filtrēt darbojošos procesus"
+
+#: resources/ui/services_page/page.blp:147 src/services_page/mod.rs:111
+#: src/table_view/service_details_dialog.rs:255
+#: src/table_view/service_details_dialog.rs:329
+msgid "Running"
+msgstr "Darbojas"
+
+#: resources/ui/services_page/page.blp:155
+msgid "Filter failed processes"
+msgstr "Filtrēt neizdevušos procesus"
+
+#: resources/ui/services_page/page.blp:167 src/performance_page/network.rs:54
+#: src/services_page/mod.rs:120 src/table_view/service_details_dialog.rs:257
+#: src/table_view/service_details_dialog.rs:331
+msgid "Failed"
+msgstr "Neizdevies"
+
+#: resources/ui/services_page/page.blp:175
+msgid "Filter stopped processes"
+msgstr "Filtrēt apturētos procesus"
+
+#: resources/ui/services_page/page.blp:187 src/services_page/mod.rs:129
+#: src/table_view/service_details_dialog.rs:259
+#: src/table_view/service_details_dialog.rs:333
+msgid "Stopped"
+msgstr "Apturēts"
+
+#: resources/ui/services_page/page.blp:195
+msgid "Filter disabled processes"
+msgstr "Filtrēt atspējotos procesus"
+
+#: resources/ui/services_page/page.blp:207 src/services_page/mod.rs:138
+msgid "Disabled"
+msgstr "Atspējots"
+
+#: resources/ui/services_page/page.blp:216
+msgid "Remove all filters"
+msgstr "Noņemt visus filtrus"
+
+#: resources/ui/services_page/page.blp:226
+msgid "Remove Filters"
+msgstr "Noņemt filtrus"
+
+#: resources/ui/widgets/theme_selector.blp:18
+#: resources/ui/widgets/theme_selector.blp:21
+msgid "Follow system style"
+msgstr "Sekot sistēmas stilam"
+
+#: resources/ui/widgets/theme_selector.blp:35
+#: resources/ui/widgets/theme_selector.blp:38
+msgid "Light style"
+msgstr "Gaišs stils"
+
+#: resources/ui/widgets/theme_selector.blp:53
+#: resources/ui/widgets/theme_selector.blp:56
+msgid "Dark style"
+msgstr "Tumšs stils"
+
+#: resources/ui/keyboard_shortcuts.blp:24
+msgid "Keyboard Shortcuts"
+msgstr "Tastatūras saīsnes"
+
+#: resources/ui/keyboard_shortcuts.blp:27
+msgid "Global"
+msgstr "Vispārīgās"
+
+#: resources/ui/keyboard_shortcuts.blp:30
+msgid "Open Menu"
+msgstr "Atvērt izvēlni"
+
+#: resources/ui/keyboard_shortcuts.blp:35
+msgid "Close Window"
+msgstr "Aizvērt logu"
+
+#: resources/ui/keyboard_shortcuts.blp:40
+msgid "Open Preferences"
+msgstr "Atvērt iestatījumus"
+
+#: resources/ui/keyboard_shortcuts.blp:45
+msgid "Show Keyboard Shortcuts"
+msgstr "Rādīt tastatūras saīsnes"
+
+#: resources/ui/keyboard_shortcuts.blp:50
+msgid "Show Performance Page"
+msgstr "Rādīt veiktspējas lapu"
+
+#: resources/ui/keyboard_shortcuts.blp:55
+msgid "Show Apps Page"
+msgstr "Rādīt lietotņu lapu"
+
+#: resources/ui/keyboard_shortcuts.blp:60
+msgid "Show Services Page"
+msgstr "Rādīt pakalpojumu lapu"
+
+#: resources/ui/keyboard_shortcuts.blp:65
+msgid "Show System Information"
+msgstr "Rādīt sistēmas informāciju"
+
+#: resources/ui/keyboard_shortcuts.blp:70 resources/ui/window.blp:110
+msgid "Toggle Sidebar"
+msgstr "Pārslēgt sānjoslu"
+
+#: resources/ui/keyboard_shortcuts.blp:75
+msgid "Pause Updates"
+msgstr "Pauzēt atjaunināšanu"
+
+#: resources/ui/keyboard_shortcuts.blp:76
+msgid "Hold to pause"
+msgstr "Turiet, lai pauzētu"
+
+#: resources/ui/keyboard_shortcuts.blp:85
+msgid "Copy Device Information"
+msgstr "Kopēt ierīces informāciju"
+
+#: resources/ui/keyboard_shortcuts.blp:90
+msgid "Toggle Summary Mode"
+msgstr "Pārslēgt kopsavilkuma režīmu"
+
+#: resources/ui/keyboard_shortcuts.blp:95
+msgid "Select a Device"
+msgstr "Izvēlēties ierīci"
+
+#: resources/ui/keyboard_shortcuts.blp:101
+msgid "Apps Page"
+msgstr "Lietotņu lapa"
+
+#: resources/ui/keyboard_shortcuts.blp:104
+#: resources/ui/keyboard_shortcuts.blp:133 resources/ui/window.blp:164
+msgid "Search"
+msgstr "Meklēt"
+
+#: resources/ui/keyboard_shortcuts.blp:114
+msgid "Stop App or Process"
+msgstr "Apturēt lietotni vai procesu"
+
+#: resources/ui/keyboard_shortcuts.blp:119
+msgid "Force Stop App or Process"
+msgstr "Piespiedu kārtā apturēt lietotni vai procesu"
+
+#: resources/ui/keyboard_shortcuts.blp:124
+#: resources/ui/keyboard_shortcuts.blp:158
+msgid "Show Details Dialog"
+msgstr "Rādīt sīkākas informācijas dialoglodziņu"
+
+#: resources/ui/keyboard_shortcuts.blp:130
+msgid "Services Page"
+msgstr "Pakalpojumu lapa"
+
+#: resources/ui/keyboard_shortcuts.blp:143
+msgid "Start Service"
+msgstr "Palaist pakalpojumu"
+
+#: resources/ui/keyboard_shortcuts.blp:148
+msgid "Stop Service"
+msgstr "Apturēt pakalpojumu"
+
+#: resources/ui/keyboard_shortcuts.blp:153
+msgid "Restart Service"
+msgstr "Pārstartēt pakalpojumu"
+
+#. The `Name` column should be default aligned
+#. The column that contains the context menu button should be default aligned
+#: resources/ui/table_view/table_view.blp:40
+#: resources/ui/table_view/service_details_dialog.blp:136
+#: resources/ui/about_system_dialog.blp:83
+#: resources/ui/about_system_dialog.blp:273 src/table_view/columns/mod.rs:211
+msgid "Name"
+msgstr "Nosaukums"
+
+#: resources/ui/table_view/table_view.blp:47
+#: resources/ui/table_view/process_details_dialog.blp:77
+msgid "PID"
+msgstr "PID"
+
+#: resources/ui/table_view/table_view.blp:65
+#: resources/ui/table_view/process_details_dialog.blp:227
+#: src/table_view/mod.rs:897 src/table_view/mod.rs:902
+msgid "Swap"
+msgstr "Maiņatmiņa"
+
+#: resources/ui/table_view/table_view.blp:71 src/performance_page/mod.rs:1190
+#: src/table_view/mod.rs:889
+msgid "Drive"
+msgstr "Dzinis"
+
+#: resources/ui/table_view/table_view.blp:77
+#: resources/ui/table_view/process_details_dialog.blp:277
+#: src/performance_page/battery.rs:1078 src/table_view/mod.rs:908
+#: src/table_view/mod.rs:917
+msgid "Network"
+msgstr "Tīkls"
+
+#: resources/ui/table_view/table_view.blp:83
+#: resources/ui/table_view/process_details_dialog.blp:302
+#: src/performance_page/gpu.rs:633 src/performance_page/mod.rs:1410
+#: src/performance_page/mod.rs:2042 src/table_view/mod.rs:923
+#: src/table_view/mod.rs:940
+msgid "GPU"
+msgstr "GPU"
+
+#: resources/ui/table_view/table_view.blp:89
+#: resources/ui/table_view/process_details_dialog.blp:327
+#: src/table_view/mod.rs:927 src/table_view/mod.rs:946
+msgid "GPU Memory"
+msgstr "GPU atmiņa"
+
+#: resources/ui/table_view/table_view.blp:118
+#: resources/ui/table_view/table_view.blp:188
+#: resources/ui/table_view/process_action_bar.blp:45
+#: resources/ui/table_view/service_action_bar.blp:69
+msgid "Stop"
+msgstr "Apturēt"
+
+#: resources/ui/table_view/table_view.blp:123
+#: resources/ui/table_view/process_action_bar.blp:64
+msgid "Force Stop"
+msgstr "Piespiedu apturēšana"
+
+#: resources/ui/table_view/table_view.blp:128
+msgid "Send Signal"
+msgstr "Sūtīt signālu"
+
+#: resources/ui/table_view/table_view.blp:131
+msgid "Suspend (STOP)"
+msgstr "Iesaldēt (STOP)"
+
+#: resources/ui/table_view/table_view.blp:136
+msgid "Continue (CONT)"
+msgstr "Turpināt (CONT)"
+
+#: resources/ui/table_view/table_view.blp:141
+msgid "Hangup (HUP)"
+msgstr "Savienojuma pārtraukums (HUP)"
+
+#: resources/ui/table_view/table_view.blp:146
+msgid "Interrupt (INT)"
+msgstr "Pārtraukt (INT)"
+
+#: resources/ui/table_view/table_view.blp:151
+msgid "Terminate (TERM)"
+msgstr "Izbeigt (TERM)"
+
+#: resources/ui/table_view/table_view.blp:156
+msgid "Kill (KILL)"
+msgstr "Nobeigt (KILL)"
+
+#: resources/ui/table_view/table_view.blp:161
+msgid "User 1 (USR1)"
+msgstr "Lietotāja 1 (USR1)"
+
+#: resources/ui/table_view/table_view.blp:166
+msgid "User 2 (USR2)"
+msgstr "Lietotāja 2 (USR2)"
+
+#: resources/ui/table_view/table_view.blp:174
+#: resources/ui/table_view/table_view.blp:200
+#: resources/ui/table_view/process_action_bar.blp:84
+#: resources/ui/table_view/service_action_bar.blp:110
+msgid "Details"
+msgstr "Sīkāka informācija"
+
+#: resources/ui/table_view/table_view.blp:183
+#: resources/ui/table_view/service_action_bar.blp:48
+msgid "Start"
+msgstr "Palaist"
+
+#: resources/ui/table_view/table_view.blp:193
+#: resources/ui/table_view/service_action_bar.blp:91
+#: src/first_run_dialog.rs:336
+msgid "Restart"
+msgstr "Pārstartēt"
+
+#: resources/ui/table_view/process_action_bar.blp:33
+msgid "Stop the selected app"
+msgstr "Apturēt izvēlēto lietotni"
+
+#: resources/ui/table_view/process_action_bar.blp:52
+msgid "Force stop the selected app"
+msgstr "Piespiedu kārtā apturēt izvēlēto lietotni"
+
+#: resources/ui/table_view/process_action_bar.blp:72
+msgid "Show details of the selected app"
+msgstr "Rādīt sīkāku informāciju par izvēlēto lietotni"
+
+#: resources/ui/table_view/process_details_dialog.blp:85
+msgid "App ID"
+msgstr "Lietotnes ID"
+
+#: resources/ui/table_view/process_details_dialog.blp:96
+#: resources/ui/table_view/process_details_dialog.blp:124
+#: resources/ui/table_view/service_details_dialog.blp:252
+#: resources/ui/table_view/service_details_dialog.blp:284
+#: resources/ui/table_view/service_details_dialog.blp:316
+#: src/performance_page/widgets/smart_data_dialog.rs:201
+#: src/performance_page/widgets/smart_data_dialog.rs:209
+#: src/performance_page/widgets/smart_data_dialog.rs:217
+#: src/performance_page/widgets/smart_data_dialog.rs:225
+#: src/performance_page/widgets/smart_data_dialog.rs:236
+#: src/performance_page/widgets/smart_data_dialog.rs:244
+#: src/performance_page/widgets/smart_data_dialog.rs:252
+#: src/performance_page/widgets/smart_data_dialog.rs:260
+#: src/performance_page/widgets/smart_data_dialog.rs:268
+#: src/performance_page/widgets/smart_data_dialog.rs:276
+#: src/performance_page/widgets/smart_data_dialog.rs:285
+#: src/performance_page/widgets/smart_data_dialog.rs:293
+#: src/performance_page/widgets/smart_data_dialog.rs:301
+#: src/performance_page/widgets/smart_data_dialog.rs:309
+#: src/performance_page/widgets/smart_data_dialog.rs:317
+#: src/performance_page/widgets/smart_sata_dialog_row.rs:102
+#: src/performance_page/cpu.rs:580 src/performance_page/cpu.rs:589
+#: src/performance_page/cpu.rs:598 src/performance_page/cpu.rs:607
+#: src/performance_page/memory.rs:569 src/performance_page/network.rs:477
+#: src/performance_page/network.rs:485
+#: src/table_view/service_details_dialog.rs:270
+#: src/table_view/service_details_dialog.rs:278
+#: src/table_view/service_details_dialog.rs:286
+msgid "N/A"
+msgstr "Nav"
+
+#: resources/ui/table_view/process_details_dialog.blp:141
+msgid "Command Line"
+msgstr "Komandrinda"
+
+#: resources/ui/table_view/process_details_dialog.blp:163
+msgid "Resource Usage"
+msgstr "Resursu lietojums"
+
+#: resources/ui/table_view/process_details_dialog.blp:252
+msgid "Drives"
+msgstr "Dziņi"
+
+#: resources/ui/table_view/service_action_bar.blp:34
+msgid "Start the selected service"
+msgstr "Palaist izvēlēto pakalpojumu"
+
+#: resources/ui/table_view/service_action_bar.blp:55
+msgid "Stop the selected service"
+msgstr "Apturēt izvēlēto pakalpojumu"
+
+#: resources/ui/table_view/service_action_bar.blp:77
+msgid "Restart the selected service"
+msgstr "Pārstartēt izvēlēto pakalpojumu"
+
+#: resources/ui/table_view/service_action_bar.blp:98
+msgid "Show details of the selected service"
+msgstr "Rādīt sīkāku informāciju par izvēlēto pakalpojumu"
+
+#: resources/ui/table_view/service_details_dialog.blp:35
+msgid "Service Details"
+msgstr "Sīkāka informācija par pakalpojumu"
+
+#: resources/ui/table_view/service_details_dialog.blp:60
+msgid "The current state of the service"
+msgstr "Pakalpojuma pašreizējais stāvoklis"
+
+#: resources/ui/table_view/service_details_dialog.blp:77
+msgid "Start service"
+msgstr "Palaist pakalpojumu"
+
+#: resources/ui/table_view/service_details_dialog.blp:92
+msgid "Stop service"
+msgstr "Apturēt pakalpojumu"
+
+#: resources/ui/table_view/service_details_dialog.blp:108
+msgid "Restart service"
+msgstr "Pārstartēt pakalpojumu"
+
+#: resources/ui/table_view/service_details_dialog.blp:166
+msgid "Description"
+msgstr "Apraksts"
+
+#: resources/ui/table_view/service_details_dialog.blp:196
+msgid "Status"
+msgstr "Statuss"
+
+#: resources/ui/table_view/service_details_dialog.blp:215
+msgid "Enabled"
+msgstr "Iespējots"
+
+#: resources/ui/table_view/service_details_dialog.blp:222
+#: src/table_view/row_model.rs:287
+msgid "Process"
+msgstr "Process"
+
+#: resources/ui/table_view/service_details_dialog.blp:223
+msgid "Process and user information"
+msgstr "Informācija par procesu un lietotāju"
+
+#: resources/ui/table_view/service_details_dialog.blp:239
+msgid "Process ID"
+msgstr "Procesa ID"
+
+#: resources/ui/table_view/service_details_dialog.blp:271
+msgid "User"
+msgstr "Lietotājs"
+
+#: resources/ui/table_view/service_details_dialog.blp:303
+msgid "Group"
+msgstr "Grupa"
+
+#: resources/ui/table_view/service_details_dialog.blp:335
+msgid "File Location"
+msgstr "Datnes atrašanās vieta"
+
+#: resources/ui/table_view/service_details_dialog.blp:358
+msgid "Logs"
+msgstr "Žurnāli"
+
+#: resources/ui/about_system_dialog.blp:33 resources/ui/window.blp:169
+msgid "System Information"
+msgstr "Sistēmas informācija"
+
+#: resources/ui/about_system_dialog.blp:40
+msgid "Copy All"
+msgstr "Kopēt visu"
+
+#: resources/ui/about_system_dialog.blp:67
+msgid "Operating System Information"
+msgstr "Informācija par operētājsistēmu"
+
+#: resources/ui/about_system_dialog.blp:72
+#: resources/ui/about_system_dialog.blp:102
+#: resources/ui/about_system_dialog.blp:132
+#: resources/ui/about_system_dialog.blp:162
+#: resources/ui/about_system_dialog.blp:197
+#: resources/ui/about_system_dialog.blp:227
+#: resources/ui/about_system_dialog.blp:262
+#: resources/ui/about_system_dialog.blp:292
+#: resources/ui/about_system_dialog.blp:322
+#: resources/ui/about_system_dialog.blp:352
+msgid "copy"
+msgstr "kopēt"
+
+#: resources/ui/about_system_dialog.blp:113
+#: resources/ui/about_system_dialog.blp:238
+#: resources/ui/about_system_dialog.blp:303
+msgid "Version"
+msgstr "Versija"
+
+#: resources/ui/about_system_dialog.blp:143
+msgid "Package Manager"
+msgstr "Pakotņu pārvaldnieks"
+
+#: resources/ui/about_system_dialog.blp:173
+msgid "Package Manager Version"
+msgstr "Pakotņu pārvaldnieka versija"
+
+#: resources/ui/about_system_dialog.blp:192
+msgid "Kernel Information"
+msgstr "Informācija par kodolu"
+
+#: resources/ui/about_system_dialog.blp:208
+msgid "Kernel Release"
+msgstr "Kodola laidiens"
+
+#: resources/ui/about_system_dialog.blp:257
+msgid "Desktop Environment Information"
+msgstr "Informācija par darbvirsmas vidi"
+
+#: resources/ui/about_system_dialog.blp:333
+msgid "Windowing System"
+msgstr "Logu sistēma"
+
+#: resources/ui/about_system_dialog.blp:363
+msgid "Virtual Terminal"
+msgstr "Virtuālais terminālis"
+
+#: resources/ui/first_run_dialog.blp:43
+msgid "Enabling Additional Values"
+msgstr "Papildu vērtību iespējošana"
+
+#: resources/ui/first_run_dialog.blp:51
+msgid ""
+"CPU power draw, per-process network usage and fans may require additional "
+"setup"
+msgstr ""
+"CPU enerģijas patēriņa, tīkla lietojuma pa procesiem un ventilatoru "
+"rādījumiem var būt vajadzīga papildu iestatīšana"
+
+#: resources/ui/first_run_dialog.blp:61
+msgid ""
+"The setup makes the CPU energy counters readable by all users, which "
+"programs can abuse as a side channel to infer sensitive data (CVE-2020-8695 "
+"and CVE-2020-12912)."
+msgstr ""
+"Iestatīšana padara CPU enerģijas skaitītājus lasāmus visiem lietotājiem, un "
+"programmas tos var ļaunprātīgi izmantot kā blakuskanālu sensitīvu datu "
+"noskaidrošanai (CVE-2020-8695 un CVE-2020-12912)."
+
+#: resources/ui/first_run_dialog.blp:86
+msgid "Open Wiki"
+msgstr "Atvērt wiki"
+
+#: resources/ui/first_run_dialog.blp:115
+msgid "Run Additional Setup"
+msgstr "Palaist papildu iestatīšanu"
+
+#: resources/ui/first_run_dialog.blp:128
+msgid "Running the additional setup"
+msgstr "Notiek papildu iestatīšana"
+
+#: resources/ui/first_run_dialog.blp:134
+#: src/performance_page/widgets/eject_failure_dialog.rs:157
+#: src/performance_page/widgets/smart_failure_dialog.rs:67
+#: src/first_run_dialog.rs:298 src/first_run_dialog.rs:317
+#: src/first_run_dialog.rs:336 src/first_run_dialog.rs:357
+msgid "Close"
+msgstr "Aizvērt"
+
+#: resources/ui/first_run_dialog.blp:143
+msgid "Revert Additional Setup"
+msgstr "Atsaukt papildu iestatīšanu"
+
+#: resources/ui/first_run_dialog.blp:144
+msgid "View Script"
+msgstr "Skatīt skriptu"
+
+#: resources/ui/first_run_dialog.blp:148
+msgid "Copy Script Location"
+msgstr "Kopēt skripta atrašanās vietu"
+
+#: resources/ui/first_run_dialog.blp:149
+msgid "Copy Command"
+msgstr "Kopēt komandu"
+
+#: resources/ui/first_run_dialog.blp:150
+msgid "Copy Revert Command"
+msgstr "Kopēt atsaukšanas komandu"
+
+#: resources/ui/window.blp:46
+msgid "Enable All"
+msgstr "Iespējot visu"
+
+#: resources/ui/window.blp:51
+msgid "Disable All"
+msgstr "Atspējot visu"
+
+#: resources/ui/window.blp:56
+msgid "Reset to Default"
+msgstr "Atiestatīt uz noklusējumu"
+
+#: resources/ui/window.blp:67
+msgid "Edit Sidebar"
+msgstr "Rediģēt sānjoslu"
+
+#: resources/ui/window.blp:136
+msgid "Type a name or PID to search"
+msgstr "Ierakstiet nosaukumu vai PID, lai meklētu"
+
+#: resources/ui/window.blp:153
+msgid "Toggle Device Information"
+msgstr "Pārslēgt ierīces informāciju"
+
+#: resources/ui/window.blp:175
+msgid "Main Menu"
+msgstr "Galvenā izvēlne"
+
+#: resources/ui/window.blp:192
+msgid "Performance"
+msgstr "Veiktspēja"
+
+#: resources/ui/window.blp:205 src/apps_page/mod.rs:87
+msgid "Apps"
+msgstr "Lietotnes"
+
+#: resources/ui/window.blp:213
+msgid "Services"
+msgstr "Pakalpojumi"
+
+#: resources/ui/window.blp:237
+msgid "_Preferences"
+msgstr "_Iestatījumi"
+
+#: resources/ui/window.blp:242
+msgid "_Keyboard Shortcuts"
+msgstr "_Tastatūras saīsnes"
+
+#: resources/ui/window.blp:249
+msgid "Open _Wiki"
+msgstr "Atvērt _wiki"
+
+#: resources/ui/window.blp:255
+msgid "Show _First Run Dialog"
+msgstr "Rādīt _pirmās palaišanas dialoglodziņu"
+
+#: resources/ui/window.blp:262
+msgid "_About Infinity Task Manager"
+msgstr "P_ar Infinity Task Manager"
+
+#: src/apps_page/mod.rs:294
+#, rust-format
+msgid "{} Running App"
+msgid_plural "{} Running Apps"
+msgstr[0] "{} darbojošās lietotnes"
+msgstr[1] "{} darbojoša lietotne"
+msgstr[2] "{} darbojošās lietotnes"
+
+#: src/apps_page/mod.rs:304
+#, rust-format
+msgid "{} Running Process"
+msgid_plural "{} Running Processes"
+msgstr[0] "{} darbojošie procesi"
+msgstr[1] "{} darbojošs process"
+msgstr[2] "{} darbojošie procesi"
+
+#: src/performance_page/widgets/eject_failure_dialog.rs:158
+#: src/first_run_dialog.rs:357
+msgid "Retry"
+msgstr "Mēģināt vēlreiz"
+
+#: src/performance_page/widgets/eject_failure_dialog.rs:159
+msgid "Kill All"
+msgstr "Nobeigt visus"
+
+#: src/performance_page/widgets/smart_data_dialog.rs:95
+#, rust-format
+msgid "{} ago"
+msgstr "{}"
+
+#: src/performance_page/widgets/smart_data_dialog.rs:98
+#: src/performance_page/widgets/partition_usage_item.rs:168
+#: src/performance_page/battery.rs:241 src/performance_page/battery.rs:483
+#: src/performance_page/cpu.rs:496 src/performance_page/cpu.rs:525
+#: src/performance_page/cpu.rs:565 src/performance_page/cpu.rs:573
+#: src/performance_page/disk.rs:190 src/performance_page/disk.rs:208
+#: src/performance_page/disk.rs:235 src/performance_page/disk.rs:358
+#: src/performance_page/gpu.rs:556 src/performance_page/gpu.rs:578
+#: src/performance_page/memory.rs:567 src/performance_page/memory.rs:860
+#: src/performance_page/mod.rs:1405 src/performance_page/mod.rs:1415
+#: src/performance_page/network.rs:53 src/performance_page/network.rs:299
+#: src/performance_page/network.rs:373 src/performance_page/network.rs:401
+#: src/performance_page/network.rs:513 src/performance_page/network.rs:549
+#: src/table_view/service_details_dialog.rs:294
+msgid "Unknown"
+msgstr "Nezināms"
+
+#: src/performance_page/widgets/smart_data_dialog.rs:130
+msgid "Pre-Fail"
+msgstr "Pirms atteices"
+
+#: src/performance_page/widgets/smart_data_dialog.rs:131
+msgid "Old-Age"
+msgstr "Novecošana"
+
+#: src/performance_page/widgets/smart_data_dialog.rs:134
+msgid "Online"
+msgstr "Tiešsaistē"
+
+#: src/performance_page/widgets/smart_data_dialog.rs:135
+msgid "Offline"
+msgstr "Bezsaistē"
+
+#: src/performance_page/widgets/smart_data_dialog.rs:142
+msgid "FAILING"
+msgstr "ATTEICE"
+
+#: src/performance_page/widgets/smart_data_dialog.rs:147
+msgid "Failed in the past"
+msgstr "Pagātnē bijusi atteice"
+
+#: src/performance_page/widgets/smart_data_dialog.rs:149
+msgid "Ok"
+msgstr "Labi"
+
+#: src/performance_page/widgets/smart_data_dialog.rs:197
+msgid "Percent Used"
+msgstr "Izlietots procentos"
+
+#: src/performance_page/widgets/smart_data_dialog.rs:205
+msgid "Available Spare"
+msgstr "Pieejamā rezerve"
+
+#: src/performance_page/widgets/smart_data_dialog.rs:213
+msgid "Spare Threshold"
+msgstr "Rezerves slieksnis"
+
+#: src/performance_page/widgets/smart_data_dialog.rs:221
+msgid "Total Data Read"
+msgstr "Kopā nolasīti dati"
+
+#: src/performance_page/widgets/smart_data_dialog.rs:229
+msgid "Total Data Written"
+msgstr "Kopā ierakstīti dati"
+
+#: src/performance_page/widgets/smart_data_dialog.rs:240
+msgid "Warning Temp Time"
+msgstr "Laiks brīdinājuma temperatūrā"
+
+#: src/performance_page/widgets/smart_data_dialog.rs:248
+msgid "Critical Temp Time"
+msgstr "Laiks kritiskajā temperatūrā"
+
+#: src/performance_page/widgets/smart_data_dialog.rs:256
+#: src/performance_page/widgets/smart_data_dialog.rs:313
+msgid "Control Busy Time"
+msgstr "Kontrollera aizņemtības laiks"
+
+#: src/performance_page/widgets/smart_data_dialog.rs:264
+msgid "Warning Temperature"
+msgstr "Brīdinājuma temperatūra"
+
+#: src/performance_page/widgets/smart_data_dialog.rs:266
+#: src/performance_page/widgets/smart_data_dialog.rs:274
+#: src/performance_page/widgets/smart_sata_dialog_row.rs:106
+#: src/performance_page/fan.rs:265
+#, rust-format
+msgid "{} °C"
+msgstr "{} °C"
+
+#: src/performance_page/widgets/smart_data_dialog.rs:272
+msgid "Critical Temperature"
+msgstr "Kritiskā temperatūra"
+
+#: src/performance_page/widgets/smart_data_dialog.rs:279
+msgid "Temps"
+msgstr "Temperatūras"
+
+#: src/performance_page/widgets/smart_data_dialog.rs:281
+msgid "Unsafe Shutdowns"
+msgstr "Nedrošas izslēgšanas"
+
+#: src/performance_page/widgets/smart_data_dialog.rs:289
+msgid "Media Errors"
+msgstr "Datu nesēja kļūdas"
+
+#: src/performance_page/widgets/smart_data_dialog.rs:297
+msgid "Number Error Log Entries"
+msgstr "Kļūdu žurnāla ierakstu skaits"
+
+#: src/performance_page/widgets/smart_data_dialog.rs:305
+msgid "Power Cycles"
+msgstr "Ieslēgšanas cikli"
+
+#: src/performance_page/widgets/mem_composition_widget.rs:280
+#, rust-format
+msgid ""
+"In use ({})\n"
+"\n"
+"Memory used by the operating system and running applications"
+msgstr ""
+"Lietota ({})\n"
+"\n"
+"Atmiņa, ko izmanto operētājsistēma un darbojošās lietotnes"
+
+#: src/performance_page/widgets/mem_composition_widget.rs:310
+#, rust-format
+msgid ""
+"Modified ({})\n"
+"\n"
+"Memory whose contents must be written to disk before it can be used by "
+"another process"
+msgstr ""
+"Mainīta ({})\n"
+"\n"
+"Atmiņa, kuras saturs jāieraksta diskā, pirms to var izmantot cits process"
+
+#: src/performance_page/widgets/mem_composition_widget.rs:334
+#, rust-format
+msgid ""
+"Standby ({})\n"
+"\n"
+"Memory that contains cached data and code that is not actively in use"
+msgstr ""
+"Gaidstāvē ({})\n"
+"\n"
+"Atmiņa, kurā ir kešoti dati un kods, kas pašlaik netiek aktīvi izmantots"
+
+#: src/performance_page/widgets/mem_composition_widget.rs:347
+#, rust-format
+msgid ""
+"Free ({})\n"
+"\n"
+"Memory that is not currently in use, and that will be repurposed first when "
+"the operating system, drivers, or applications need more memory"
+msgstr ""
+"Brīva ({})\n"
+"\n"
+"Atmiņa, kas pašlaik netiek izmantota un kas tiks izmantota pirmā, kad "
+"operētājsistēmai, draiveriem vai lietotnēm būs vajadzīgs vairāk atmiņas"
+
+#: src/performance_page/widgets/partition_usage_item.rs:133
+msgid "Additional mount point:"
+msgid_plural "Additional mount points:"
+msgstr[0] "Papildu montēšanas punkti:"
+msgstr[1] "Papildu montēšanas punkts:"
+msgstr[2] "Papildu montēšanas punkti:"
+
+#: src/performance_page/widgets/smart_sata_dialog_row.rs:104
+#, rust-format
+msgid "{} sectors"
+msgstr "Sektori: {}"
+
+#: src/performance_page/battery.rs:256 src/performance_page/battery.rs:503
+#: src/performance_page/battery.rs:506 src/performance_page/cpu.rs:560
+#: src/performance_page/disk.rs:212
+msgid "Yes"
+msgstr "Jā"
+
+#: src/performance_page/battery.rs:258 src/performance_page/cpu.rs:562
+#: src/performance_page/disk.rs:214
+msgid "No"
+msgstr "Nē"
+
+#: src/performance_page/battery.rs:275 src/performance_page/battery.rs:427
+#: src/performance_page/battery.rs:513 src/performance_page/battery.rs:526
+#: src/performance_page/fan.rs:254
+#, rust-format
+msgid "{}%"
+msgstr "{}%"
+
+#: src/performance_page/battery.rs:377
+msgid "Percentage over "
+msgstr "Procenti, "
+
+#: src/performance_page/battery.rs:419 src/performance_page/mod.rs:1577
+#: src/performance_page/mod.rs:2145
+#, rust-format
+msgid "Battery {}"
+msgstr "Baterija {}"
+
+#: src/performance_page/battery.rs:467 src/performance_page/battery.rs:677
+msgid "Time to Full"
+msgstr "Laiks līdz pilnai uzlādei"
+
+#: src/performance_page/battery.rs:471
+msgid "Time to Empty"
+msgstr "Laiks līdz izlādei"
+
+#. 2nd bit is firmware controlled
+#: src/performance_page/battery.rs:501
+msgid "Firmware"
+msgstr "Aparātprogrammatūra"
+
+#: src/performance_page/battery.rs:582 src/performance_page/cpu.rs:553
+#: src/performance_page/fan.rs:298 src/performance_page/gpu.rs:593
+msgid "Unsupported"
+msgstr "Neatbalstīts"
+
+#: src/performance_page/battery.rs:1049
+msgid "Charging"
+msgstr "Lādējas"
+
+#: src/performance_page/battery.rs:1050
+msgid "Discharging"
+msgstr "Izlādējas"
+
+#: src/performance_page/battery.rs:1051
+msgid "Empty"
+msgstr "Tukša"
+
+#: src/performance_page/battery.rs:1052
+msgid "Full"
+msgstr "Pilna"
+
+#: src/performance_page/battery.rs:1063
+msgid "LinePower"
+msgstr "Elektrotīkls"
+
+#: src/performance_page/battery.rs:1065
+msgid "UPS"
+msgstr "UPS"
+
+#: src/performance_page/battery.rs:1066
+msgid "Monitor"
+msgstr "Monitors"
+
+#: src/performance_page/battery.rs:1067
+msgid "Mouse"
+msgstr "Pele"
+
+#: src/performance_page/battery.rs:1068
+msgid "Keyboard"
+msgstr "Tastatūra"
+
+#: src/performance_page/battery.rs:1069
+msgid "PDA"
+msgstr "PDA"
+
+#: src/performance_page/battery.rs:1070
+msgid "Phone"
+msgstr "Tālrunis"
+
+#: src/performance_page/battery.rs:1071
+msgid "Media player"
+msgstr "Multivides atskaņotājs"
+
+#: src/performance_page/battery.rs:1072
+msgid "Tablet"
+msgstr "Planšetdators"
+
+#: src/performance_page/battery.rs:1073
+msgid "Computer"
+msgstr "Dators"
+
+#: src/performance_page/battery.rs:1074
+msgid "Gaming Input"
+msgstr "Spēļu ievadierīce"
+
+#: src/performance_page/battery.rs:1075
+msgid "Pen"
+msgstr "Irbulis"
+
+#: src/performance_page/battery.rs:1076
+msgid "Touchpad"
+msgstr "Skārienpaliktnis"
+
+#: src/performance_page/battery.rs:1077
+msgid "Modem"
+msgstr "Modems"
+
+#: src/performance_page/battery.rs:1079
+msgid "Headset"
+msgstr "Austiņas ar mikrofonu"
+
+#: src/performance_page/battery.rs:1080
+msgid "Speakers"
+msgstr "Skaļruņi"
+
+#: src/performance_page/battery.rs:1081
+msgid "Headphones"
+msgstr "Austiņas"
+
+#: src/performance_page/battery.rs:1082
+msgid "Video"
+msgstr "Video"
+
+#: src/performance_page/battery.rs:1083
+msgid "Other Audio"
+msgstr "Cita audioierīce"
+
+#: src/performance_page/battery.rs:1084
+msgid "Remote Control"
+msgstr "Tālvadības pults"
+
+#: src/performance_page/battery.rs:1085
+msgid "Printer"
+msgstr "Printeris"
+
+#: src/performance_page/battery.rs:1086
+msgid "Scanner"
+msgstr "Skeneris"
+
+#: src/performance_page/battery.rs:1087
+msgid "Camera"
+msgstr "Kamera"
+
+#: src/performance_page/battery.rs:1088
+msgid "Wearable"
+msgstr "Valkājama ierīce"
+
+#: src/performance_page/battery.rs:1089
+msgid "Toy"
+msgstr "Rotaļlieta"
+
+#: src/performance_page/battery.rs:1090
+msgid "Generic bluetooth"
+msgstr "Vispārēja Bluetooth ierīce"
+
+#: src/performance_page/battery.rs:1097
+msgid "Lithium Ion"
+msgstr "Litija jonu"
+
+#: src/performance_page/battery.rs:1098
+msgid "Lithium Polymer"
+msgstr "Litija polimēru"
+
+#: src/performance_page/battery.rs:1099
+msgid "Lithium Iron Phosphate"
+msgstr "Litija dzelzs fosfāta"
+
+#: src/performance_page/battery.rs:1100
+msgid "Lead Acid"
+msgstr "Svina skābes"
+
+#: src/performance_page/battery.rs:1101
+msgid "Nickel Cadmium"
+msgstr "Niķeļa kadmija"
+
+#: src/performance_page/battery.rs:1102
+msgid "Nickel Metal Hydride"
+msgstr "Niķeļa metālhidrīda"
+
+#: src/performance_page/cpu.rs:533
+msgid ""
+"Real CPU frequency data is unavailable (common in VMs, containers, or cloud "
+"instances). Displaying BogoMIPS value as a fallback. BogoMIPS is a delay "
+"loop calibration metric, not a true frequency measurement."
+msgstr ""
+"Īstie CPU frekvences dati nav pieejami (tā mēdz būt virtuālajās mašīnās, "
+"konteineros vai mākoņa instancēs). Tā vietā tiek rādīta BogoMIPS vērtība. "
+"BogoMIPS ir aiztures cikla kalibrēšanas rādītājs, nevis īsts frekvences "
+"mērījums."
+
+#: src/performance_page/cpu.rs:1046 src/performance_page/gpu.rs:1123
+msgid "Power draw over "
+msgstr "Enerģijas patēriņš, "
+
+#: src/performance_page/cpu.rs:1049 src/performance_page/gpu.rs:1126
+msgid "Clock speed over "
+msgstr "Takts frekvence, "
+
+#: src/performance_page/disk.rs:180
+#, rust-format
+msgid "Disk {} ({})"
+msgstr "Disks {} ({})"
+
+#: src/performance_page/disk.rs:184 src/performance_page/disk.rs:341
+#, rust-format
+msgid "Drive ({})"
+msgstr "Dzinis ({})"
+
+#: src/performance_page/disk.rs:223 src/performance_page/mod.rs:1181
+msgid "HDD"
+msgstr "HDD"
+
+#: src/performance_page/disk.rs:224 src/performance_page/mod.rs:1182
+msgid "SSD"
+msgstr "SSD"
+
+#: src/performance_page/disk.rs:225 src/performance_page/mod.rs:1183
+msgid "NVMe"
+msgstr "NVMe"
+
+#: src/performance_page/disk.rs:226 src/performance_page/mod.rs:1184
+msgid "eMMC"
+msgstr "eMMC"
+
+#: src/performance_page/disk.rs:227 src/performance_page/mod.rs:1185
+msgid "SD"
+msgstr "SD"
+
+#: src/performance_page/disk.rs:228 src/performance_page/mod.rs:1186
+msgid "iSCSI"
+msgstr "iSCSI"
+
+#: src/performance_page/disk.rs:229 src/performance_page/mod.rs:1187
+msgid "Optical"
+msgstr "Optiskais"
+
+#: src/performance_page/disk.rs:230 src/performance_page/mod.rs:1188
+msgid "Floppy"
+msgstr "Diskete"
+
+#: src/performance_page/disk.rs:231 src/performance_page/mod.rs:1189
+msgid "Thumb Drive"
+msgstr "USB zibatmiņa"
+
+#: src/performance_page/disk.rs:337
+#, rust-format
+msgid "Drive {} ({})"
+msgstr "Dzinis {} ({})"
+
+#: src/performance_page/disk.rs:368 src/performance_page/fan.rs:249
+#: src/performance_page/fan.rs:280
+#, rust-format
+msgid "{} RPM"
+msgstr "{} apgr./min"
+
+#: src/performance_page/fan.rs:243 src/performance_page/mod.rs:1502
+#: src/performance_page/mod.rs:2087
+#, rust-format
+msgid "Fan {}"
+msgstr "Ventilators {}"
+
+#: src/performance_page/fan.rs:245 src/performance_page/mod.rs:1504
+#: src/performance_page/mod.rs:2089
+msgid "Fan"
+msgstr "Ventilators"
+
+#: src/performance_page/gpu.rs:563
+msgid "Video encode/decode"
+msgstr "Video kodēšana/dekodēšana"
+
+#: src/performance_page/gpu.rs:631 src/performance_page/mod.rs:1408
+#: src/performance_page/mod.rs:2040
+#, rust-format
+msgid "GPU {}"
+msgstr "GPU {}"
+
+#: src/performance_page/gpu.rs:827
+msgid "Total Memory"
+msgstr "Kopējā atmiņa"
+
+#: src/performance_page/gpu.rs:877
+msgid "Total Shared Memory"
+msgstr "Kopējā koplietojamā atmiņa"
+
+#: src/performance_page/gpu.rs:1117
+msgid "Dedicated and shared memory usage over "
+msgstr "Atvēlētās un koplietojamās atmiņas lietojums, "
+
+#: src/performance_page/memory.rs:363
+#, rust-format
+msgid "{} of {}"
+msgstr "{} no {}"
+
+#: src/performance_page/memory.rs:385
+msgid "Getting additional memory information failed"
+msgstr "Neizdevās iegūt papildu informāciju par atmiņu"
+
+#: src/performance_page/mod.rs:1195
+#, rust-format
+msgid "{} {} ({})"
+msgstr "{} {} ({})"
+
+#: src/performance_page/mod.rs:2004 src/performance_page/mod.rs:2005
+#, rust-format
+msgid "{}: {}"
+msgstr "{}: {}"
+
+#: src/performance_page/network.rs:42
+msgctxt "network connection kind"
+msgid "Wired"
+msgstr "Vadu"
+
+#: src/performance_page/network.rs:43
+msgctxt "network connection kind"
+msgid "Wireless"
+msgstr "Bezvadu"
+
+#: src/performance_page/network.rs:44
+msgctxt "network connection kind"
+msgid "Virtual"
+msgstr "Virtuāls"
+
+#: src/performance_page/network.rs:45
+msgctxt "network connection kind"
+msgid "Other"
+msgstr "Cits"
+
+#: src/performance_page/network.rs:55
+msgid "Disconnected"
+msgstr "Atvienots"
+
+#: src/performance_page/network.rs:56
+msgid "Disconnecting"
+msgstr "Atvienojas"
+
+#: src/performance_page/network.rs:57
+msgid "Connected"
+msgstr "Savienots"
+
+#: src/performance_page/network.rs:58
+msgid "Connecting"
+msgstr "Savienojas"
+
+#: src/performance_page/network.rs:59
+msgid "Configuring"
+msgstr "Konfigurē"
+
+#: src/performance_page/network.rs:60
+msgid "Waiting for auth"
+msgstr "Gaida autentifikāciju"
+
+#: src/performance_page/network.rs:61
+msgid "Unavailable"
+msgstr "Nav pieejams"
+
+#: src/performance_page/network.rs:62
+msgid "Loading"
+msgstr "Ielādē"
+
+#: src/preferences/apps_services_page.rs:87
+msgid "Only available in Tree View"
+msgstr "Pieejams tikai koka skatā"
+
+#: src/services_page/mod.rs:99
+#, rust-format
+msgid "{} Total Service"
+msgid_plural "{} Total Services"
+msgstr[0] "Kopā {} pakalpojumi"
+msgstr[1] "Kopā {} pakalpojums"
+msgstr[2] "Kopā {} pakalpojumi"
+
+#: src/services_page/mod.rs:144
+msgid "No services match the current filters"
+msgstr "Neviens pakalpojums neatbilst pašreizējiem filtriem"
+
+#: src/services_page/mod.rs:146
+msgid "No filters applied"
+msgstr "Nav lietotu filtru"
+
+#: src/services_page/mod.rs:153
+#, rust-format
+msgid "{} {} Service"
+msgid_plural "{} {} Services"
+msgstr[0] "{} pakalpojumi ({})"
+msgstr[1] "{} pakalpojums ({})"
+msgstr[2] "{} pakalpojumi ({})"
+
+#: src/services_page/mod.rs:182
+msgid "User Services"
+msgstr "Lietotāja pakalpojumi"
+
+#: src/services_page/mod.rs:187
+msgid "System Services"
+msgstr "Sistēmas pakalpojumi"
+
+#: src/table_view/row_model.rs:284
+msgid "Section Header"
+msgstr "Sadaļas virsraksts"
+
+#: src/table_view/row_model.rs:285
+msgid "Service"
+msgstr "Pakalpojums"
+
+#: src/table_view/row_model.rs:286
+msgid "App"
+msgstr "Lietotne"
+
+#: src/table_view/service_details_dialog.rs:209
+msgid "Copy logs to clipboard"
+msgstr "Kopēt žurnālus starpliktuvē"
+
+#: src/first_run_dialog.rs:139
+msgid ""
+"Infinity Task Manager is installed as a Snap package, which runs in a sandbox that "
+"can't change system settings. Per-process network usage is unavailable in "
+"the Snap package. The wiki describes how to enable CPU power draw and fan "
+"readings on the host."
+msgstr ""
+"Infinity Task Manager ir instalēts kā Snap pakotne, kas darbojas smilškastē, kura "
+"nevar mainīt sistēmas iestatījumus. Tīkla lietojums pa procesiem Snap "
+"pakotnē nav pieejams. Wiki ir aprakstīts, kā resursdatorā iespējot CPU "
+"enerģijas patēriņa un ventilatoru rādījumus."
+
+#: src/first_run_dialog.rs:157
+#, rust-format
+msgid "The additional setup is unavailable: {}"
+msgstr "Papildu iestatīšana nav pieejama: {}"
+
+#: src/first_run_dialog.rs:295
+msgid "Failed to Open Script"
+msgstr "Neizdevās atvērt skriptu"
+
+#: src/first_run_dialog.rs:298
+msgid "Copy File Location"
+msgstr "Kopēt datnes atrašanās vietu"
+
+#: src/first_run_dialog.rs:313
+msgid "Additional Setup Reverted"
+msgstr "Papildu iestatīšana atsaukta"
+
+#: src/first_run_dialog.rs:315
+msgid ""
+"Restart your computer at your earliest convenience to fully revert the "
+"changes."
+msgstr ""
+"Lai pilnībā atsauktu izmaiņas, pēc iespējas drīzāk pārstartējiet datoru."
+
+#: src/first_run_dialog.rs:323
+msgid "Restart Infinity Task Manager to apply changes?"
+msgstr "Pārstartēt Infinity Task Manager, lai lietotu izmaiņas?"
+
+#: src/first_run_dialog.rs:325
+msgid "Success!"
+msgstr "Izdevās!"
+
+#: src/first_run_dialog.rs:327
+msgid "Setup Finished With Warnings"
+msgstr "Iestatīšana pabeigta ar brīdinājumiem"
+
+#: src/first_run_dialog.rs:348
+msgid "Revert Setup Script Failed"
+msgstr "Iestatīšanas atsaukšanas skripts neizdevās"
+
+#: src/first_run_dialog.rs:350
+msgid "Setup Script Failed"
+msgstr "Iestatīšanas skripts neizdevās"
+
+#: src/first_run_dialog.rs:357
+msgid "Copy Output"
+msgstr "Kopēt izvadi"
+
+#: src/application.rs:618
+msgid "translator-credits"
+msgstr "Rihards Priedītis"
+
+#: src/main.rs:111
+#, rust-format
+msgid "{} year"
+msgid_plural "{} years"
+msgstr[0] "{} gadi"
+msgstr[1] "{} gads"
+msgstr[2] "{} gadi"
+
+#: src/main.rs:115
+#, rust-format
+msgid "{} month"
+msgid_plural "{} months"
+msgstr[0] "{} mēneši"
+msgstr[1] "{} mēnesis"
+msgstr[2] "{} mēneši"
+
+#: src/main.rs:119
+#, rust-format
+msgid "{} day"
+msgid_plural "{} days"
+msgstr[0] "{} dienas"
+msgstr[1] "{} diena"
+msgstr[2] "{} dienas"
+
+#: src/main.rs:123
+#, rust-format
+msgid "{} hour"
+msgid_plural "{} hours"
+msgstr[0] "{} stundas"
+msgstr[1] "{} stunda"
+msgstr[2] "{} stundas"
+
+#: src/main.rs:127 src/main.rs:212
+#, rust-format
+msgid "{} minute"
+msgid_plural "{} minutes"
+msgstr[0] "{} minūtes"
+msgstr[1] "{} minūte"
+msgstr[2] "{} minūtes"
+
+#: src/main.rs:131 src/main.rs:210
+#, rust-format
+msgid "{} second"
+msgid_plural "{} seconds"
+msgstr[0] "{} sekundes"
+msgstr[1] "{} sekunde"
+msgstr[2] "{} sekundes"
+
+#: src/main.rs:168
+#, rust-format
+msgid "{}, {} and {}"
+msgstr "{}, {} un {}"
+
+#: src/main.rs:171 src/main.rs:179 src/main.rs:186 src/main.rs:193
+#, rust-format
+msgid "{} and {}"
+msgstr "{} un {}"
+
+#: src/main.rs:202
+msgid "Less than a minute"
+msgstr "Mazāk par minūti"
+
+#: src/main.rs:456
+msgid "_Quit"
+msgstr "I_ziet"

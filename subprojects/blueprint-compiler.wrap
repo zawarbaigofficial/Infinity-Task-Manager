@@ -1,0 +1,9 @@
+[wrap-file]
+directory = blueprint-compiler-0.22.2
+
+source_url = https://download.gnome.org/sources/blueprint-compiler/0.22/blueprint-compiler-0.22.2.tar.xz
+source_filename = blueprint-compiler-0.22.2.tar.xz
+source_hash = 231d72efbac931c235ac3e022fe94982095c20d88721d9a8dcf60152f2017e07
+
+[provide]
+program_names = blueprint-compiler

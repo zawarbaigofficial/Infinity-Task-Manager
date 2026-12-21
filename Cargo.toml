@@ -1,16 +1,47 @@
-[workspace]
-resolver = "2"
-members = ["core", "src-tauri", "tui"]
-
-[workspace.package]
-version = "0.6.0"
+[package]
+name = "infinity-task-manager"
+version = "1.0.0"
+authors = [
+    "Jan Luca <janluca.oster@proton.me>",
+    "jojo2357",
+    "Romeo Calota <mail@romeocalota.me>",
+]
 edition = "2021"
-license = "MIT"
 
-# Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
+[dependencies]
+arrayvec = "0.7"
+bitfield = "0.21"
+nng-c = "1.12"
+paste = "1.0"
+rand = "0.10"
+regex = "1.13"
+rust-ini = "0.21"
+textdistance = "1.1"
+
+[dependencies.adw]
+package = "libadwaita"
+version = "0.9"
+features = ["v1_9"]
+
+[dependencies.gettext-rs]
+version = "0.9"
+features = ["gettext-system"]
+
+[dependencies.gtk]
+package = "gtk4"
+version = "0.11"
+features = ["gnome_50"]
+
+[dependencies.magpie-types]
+path = "subprojects/magpie/types"
+
+[dependencies.mc-graph-widget]
+path = "subprojects/graph-widget"
+
+[dependencies.nng-c-sys]
+version = "1.12"
+default-features = false
+
 [profile.release]
-codegen-units = 1
-lto = true
 opt-level = 3
-panic = "abort"
-strip = true
+codegen-units = 1

@@ -1,0 +1,1039 @@
+/* magpie_client/mod.rs
+ *
+ * Copyright 2026 Mission Center Developers
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+use std::cell::RefCell;
+use std::collections::{HashMap, HashSet};
+use std::num::NonZeroU32;
+use std::sync::atomic;
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use std::sync::mpsc;
+use std::sync::mpsc::{Receiver, Sender};
+use std::sync::{Arc, OnceLock};
+use std::time::Duration;
+
+use gtk::glib::{g_critical, g_debug, g_warning, idle_add_once};
+
+use crate::app;
+use crate::application::{BASE_INTERVAL, INTERVAL_STEP};
+
+pub use client::{
+    App, Battery, Client, Connection, Cpu, Disk, DiskKind, ErrorEjectFailed, Fan, Gpu, Memory,
+    MemoryDevice, Npu, Process, ScriptName, ScriptRunResult, ScriptStatus, Service, SmartData,
+};
+use magpie_types::about::About;
+
+use magpie_types::processes::processes_response::process_map::NetworkStatsError;
+
+macro_rules! cmd_flatpak_host {
+    ($cmd: expr) => {{
+        use std::process::Command;
+
+        const FLATPAK_SPAWN_CMD: &str = "/usr/bin/flatpak-spawn";
+
+        let mut cmd = Command::new(FLATPAK_SPAWN_CMD);
+        cmd.arg("--host").arg("sh").arg("-c");
+        cmd.arg($cmd);
+
+        cmd
+    }};
+}
+
+mod client;
+
+pub type Pid = u32;
+
+fn flatpak_app_path() -> &'static str {
+    static FLATPAK_APP_PATH: OnceLock<String> = OnceLock::new();
+
+    FLATPAK_APP_PATH
+        .get_or_init(|| {
+            let ini = match ini::Ini::load_from_file("/.flatpak-info") {
+                Err(_) => return "".to_owned(),
+                Ok(ini) => ini,
+            };
+
+            let section = match ini.section(Some("Instance")) {
+                None => panic!("Unable to find `Instance` section in `/.flatpak-info`"),
+                Some(section) => section,
+            };
+
+            match section.get("app-path") {
+                None => {
+                    panic!("Unable to find `app-path` key in section `Instance` missing from `/.flatpak-info`")
+                }
+                Some(app_path) => app_path.to_owned(),
+            }
+        })
+        .as_str()
+}
+
+enum Message {
+    ContinueReading,
+    UpdateCoreCountAffectsPercentages(bool),
+    TerminateProcesses(Vec<Pid>),
+    KillProcesses(Vec<Pid>),
+    InterruptProcesses(Vec<Pid>),
+    User1Processes(Vec<Pid>),
+    User2Processes(Vec<Pid>),
+    HangupProcesses(Vec<Pid>),
+    ContinueProcesses(Vec<Pid>),
+    SuspendProcesses(Vec<Pid>),
+    GetServiceLogs(u64, Option<NonZeroU32>, RequestId),
+    StartService(u64),
+    StopService(u64),
+    RestartService(u64),
+    EnableService(u64),
+    DisableService(u64),
+    EjectDisk(String, RequestId),
+    SmartData(String, RequestId),
+    AboutSystem(RequestId),
+    ScriptName(RequestId),
+    ScriptRun(bool),
+    ScriptOpen(RequestId),
+}
+
+type RequestId = u64;
+type ResponseCallback = Box<dyn FnOnce(Response)>;
+
+thread_local! {
+    static PENDING_RESPONSES: RefCell<HashMap<RequestId, ResponseCallback>> =
+        RefCell::new(HashMap::new());
+}
+
+fn send_response(request_id: RequestId, response: Response) {
+    idle_add_once(move || {
+        let callback = PENDING_RESPONSES.with(|pending| pending.borrow_mut().remove(&request_id));
+        match callback {
+            Some(callback) => callback(response),
+            None => g_warning!(
+                "InfinityTaskManager::SysInfo",
+                "Received a response for unknown request {request_id}"
+            ),
+        }
+    });
+}
+
+const NO_RESPONSE: &str = "No response from the gatherer";
+
+fn fallback<T>(request: &str, response: Response, default: T) -> T {
+    if !matches!(response, Response::Unavailable) {
+        g_critical!(
+            "InfinityTaskManager::SysInfo",
+            "Error receiving {request} response. Wrong type"
+        );
+    }
+
+    default
+}
+
+enum Response {
+    String(String),
+    EjectResult(Result<(), ErrorEjectFailed>),
+    SmartData(Option<SmartData>),
+    AboutResult(About),
+    ScriptResult(Result<(), String>),
+    ScriptNameResult(Result<ScriptName, String>),
+    Unavailable,
+}
+
+#[derive(Debug)]
+pub struct Readings {
+    pub cpu: Cpu,
+    pub mem_info: Memory,
+    pub mem_devices: Vec<MemoryDevice>,
+    pub disks_info: Vec<Disk>,
+    pub network_connections: HashMap<String, Connection>,
+    pub gpus: HashMap<String, Gpu>,
+    pub fans: Vec<Fan>,
+    pub npus: Vec<Npu>,
+    pub batteries: Vec<Battery>,
+
+    pub running_apps: HashMap<String, App>,
+    pub running_processes: HashMap<u32, Process>,
+
+    pub network_stats_error: Option<NetworkStatsError>,
+
+    pub user_services: HashMap<u64, Service>,
+    pub system_services: HashMap<u64, Service>,
+    pub includes_app_data: bool,
+}
+
+impl Readings {
+    pub fn new() -> Self {
+        Self {
+            cpu: Default::default(),
+            mem_info: Memory::default(),
+            mem_devices: vec![],
+            disks_info: vec![],
+            network_connections: Default::default(),
+            gpus: HashMap::new(),
+            fans: vec![],
+            npus: vec![],
+            batteries: vec![],
+
+            running_apps: HashMap::new(),
+            running_processes: HashMap::new(),
+            network_stats_error: None,
+
+            user_services: HashMap::new(),
+            system_services: HashMap::new(),
+            includes_app_data: true,
+        }
+    }
+}
+
+pub struct MagpieClient {
+    speed: Arc<AtomicU64>,
+    reduced_activity: Arc<AtomicBool>,
+
+    refresh_thread: Option<std::thread::JoinHandle<()>>,
+    refresh_thread_running: Arc<AtomicBool>,
+
+    sender: Sender<Message>,
+}
+
+impl Drop for MagpieClient {
+    fn drop(&mut self) {
+        self.refresh_thread_running
+            .store(false, atomic::Ordering::Release);
+
+        if let Some(refresh_thread) = std::mem::take(&mut self.refresh_thread) {
+            refresh_thread
+                .join()
+                .expect("Unable to stop the refresh thread");
+        }
+
+        let _ = PENDING_RESPONSES.try_with(|pending| pending.borrow_mut().clear());
+    }
+}
+
+impl Default for MagpieClient {
+    fn default() -> Self {
+        let (tx, _) = mpsc::channel::<Message>();
+
+        Self {
+            speed: Arc::new(0.into()),
+            reduced_activity: Arc::new(false.into()),
+
+            refresh_thread: None,
+            refresh_thread_running: Arc::new(true.into()),
+
+            sender: tx,
+        }
+    }
+}
+
+impl MagpieClient {
+    pub fn new() -> Self {
+        let speed = Arc::new(AtomicU64::new(
+            (BASE_INTERVAL / INTERVAL_STEP).round() as u64
+        ));
+        let refresh_thread_running = Arc::new(AtomicBool::new(true));
+        let reduced_activity = Arc::new(AtomicBool::new(false));
+
+        let s = speed.clone();
+        let run = refresh_thread_running.clone();
+        let reduced = reduced_activity.clone();
+
+        let (tx, rx) = mpsc::channel::<Message>();
+        Self {
+            speed,
+            reduced_activity,
+            refresh_thread: Some(std::thread::spawn(move || {
+                Self::gather_and_proxy(rx, run, s, reduced);
+            })),
+            refresh_thread_running,
+            sender: tx,
+        }
+    }
+
+    pub fn set_update_speed(&self, speed: u64) {
+        self.speed.store(speed, atomic::Ordering::Release);
+    }
+
+    pub fn set_reduced_activity(&self, reduced: bool) {
+        self.reduced_activity
+            .store(reduced, atomic::Ordering::Release);
+    }
+
+    pub fn set_core_count_affects_percentages(&self, show: bool) {
+        match self
+            .sender
+            .send(Message::UpdateCoreCountAffectsPercentages(show))
+        {
+            Err(e) => {
+                g_critical!(
+                    "InfinityTaskManager::SysInfo",
+                    "Error sending UpdateCoreCountAffectsPercentages to Gatherer: {e}"
+                );
+            }
+            _ => {}
+        }
+    }
+
+    pub fn continue_reading(&self) {
+        match self.sender.send(Message::ContinueReading) {
+            Err(e) => {
+                g_critical!(
+                    "InfinityTaskManager::SysInfo",
+                    "Error sending ContinueReading to gatherer: {}",
+                    e
+                );
+            }
+            _ => {}
+        }
+    }
+
+    #[inline(always)]
+    pub fn terminate_process(&self, pid: u32) {
+        self.terminate_processes(vec![pid]);
+    }
+
+    pub fn terminate_processes(&self, pids: Vec<u32>) {
+        match self.sender.send(Message::TerminateProcesses(pids)) {
+            Err(e) => {
+                g_critical!(
+                    "InfinityTaskManager::SysInfo",
+                    "Error sending TerminateProcesses to gatherer: {e}",
+                );
+            }
+            _ => {}
+        }
+    }
+
+    #[inline(always)]
+    pub fn kill_process(&self, pid: u32) {
+        self.kill_processes(vec![pid]);
+    }
+
+    pub fn kill_processes(&self, pids: Vec<u32>) {
+        match self.sender.send(Message::KillProcesses(pids)) {
+            Err(e) => {
+                g_critical!(
+                    "InfinityTaskManager::SysInfo",
+                    "Error sending KillProcesses to gatherer: {e}",
+                );
+            }
+            _ => {}
+        }
+    }
+
+    #[inline(always)]
+    pub fn interrupt_process(&self, pid: u32) {
+        self.interrupt_processes(vec![pid]);
+    }
+
+    pub fn interrupt_processes(&self, pids: Vec<u32>) {
+        match self.sender.send(Message::InterruptProcesses(pids)) {
+            Err(e) => {
+                g_critical!(
+                    "InfinityTaskManager::SysInfo",
+                    "Error sending InterruptProcesses to gatherer: {e}",
+                );
+            }
+            _ => {}
+        }
+    }
+
+    #[inline(always)]
+    pub fn user_signal_one_process(&self, pid: u32) {
+        self.user_signal_one_processes(vec![pid]);
+    }
+
+    pub fn user_signal_one_processes(&self, pids: Vec<u32>) {
+        match self.sender.send(Message::User1Processes(pids)) {
+            Err(e) => {
+                g_critical!(
+                    "InfinityTaskManager::SysInfo",
+                    "Error sending User1Processes to gatherer: {e}",
+                );
+            }
+            _ => {}
+        }
+    }
+
+    #[inline(always)]
+    pub fn user_signal_two_process(&self, pid: u32) {
+        self.user_signal_two_processes(vec![pid]);
+    }
+
+    pub fn user_signal_two_processes(&self, pids: Vec<u32>) {
+        match self.sender.send(Message::User2Processes(pids)) {
+            Err(e) => {
+                g_critical!(
+                    "InfinityTaskManager::SysInfo",
+                    "Error sending User2Processes to gatherer: {e}",
+                );
+            }
+            _ => {}
+        }
+    }
+
+    #[inline(always)]
+    pub fn hangup_process(&self, pid: u32) {
+        self.hangup_processes(vec![pid]);
+    }
+
+    pub fn hangup_processes(&self, pids: Vec<u32>) {
+        match self.sender.send(Message::HangupProcesses(pids)) {
+            Err(e) => {
+                g_critical!(
+                    "InfinityTaskManager::SysInfo",
+                    "Error sending HangupProcesses to gatherer: {e}",
+                );
+            }
+            _ => {}
+        }
+    }
+
+    #[inline(always)]
+    pub fn continue_process(&self, pid: u32) {
+        self.continue_processes(vec![pid]);
+    }
+
+    pub fn continue_processes(&self, pids: Vec<u32>) {
+        match self.sender.send(Message::ContinueProcesses(pids)) {
+            Err(e) => {
+                g_critical!(
+                    "InfinityTaskManager::SysInfo",
+                    "Error sending ContinueProcesses to gatherer: {e}",
+                );
+            }
+            _ => {}
+        }
+    }
+
+    #[inline(always)]
+    pub fn suspend_process(&self, pid: u32) {
+        self.suspend_processes(vec![pid]);
+    }
+
+    pub fn suspend_processes(&self, pids: Vec<u32>) {
+        match self.sender.send(Message::SuspendProcesses(pids)) {
+            Err(e) => {
+                g_critical!(
+                    "InfinityTaskManager::SysInfo",
+                    "Error sending SuspendProcesses to gatherer: {e}",
+                );
+            }
+            _ => {}
+        }
+    }
+
+    fn request(
+        &self,
+        name: &str,
+        message: impl FnOnce(RequestId) -> Message,
+        callback: impl FnOnce(Response) + 'static,
+    ) {
+        static NEXT_REQUEST_ID: AtomicU64 = AtomicU64::new(1);
+
+        // Replies run on the default main context and look up this thread's PENDING_RESPONSES.
+        debug_assert!(gtk::glib::MainContext::default().is_owner());
+
+        let request_id = NEXT_REQUEST_ID.fetch_add(1, Ordering::Relaxed);
+        PENDING_RESPONSES
+            .with(|pending| pending.borrow_mut().insert(request_id, Box::new(callback)));
+
+        if let Err(e) = self.sender.send(message(request_id)) {
+            g_critical!(
+                "InfinityTaskManager::SysInfo",
+                "Error sending {name} to gatherer: {e}"
+            );
+            send_response(request_id, Response::Unavailable);
+        }
+    }
+
+    pub fn service_logs(
+        &self,
+        service_id: u64,
+        pid: Option<NonZeroU32>,
+        done: impl FnOnce(String) + 'static,
+    ) {
+        self.request(
+            "GetServiceLogs",
+            |id| Message::GetServiceLogs(service_id, pid, id),
+            move |response| {
+                done(match response {
+                    Response::String(logs) => logs,
+                    response => fallback("GetServiceLogs", response, String::new()),
+                })
+            },
+        );
+    }
+
+    pub fn start_service(&self, service_id: u64) {
+        let sid = service_id.clone();
+        match self.sender.send(Message::StartService(service_id)) {
+            Err(e) => {
+                g_critical!(
+                    "InfinityTaskManager::SysInfo",
+                    "Error sending StartService({sid}) to gatherer: {e}",
+                );
+            }
+            _ => {}
+        }
+    }
+
+    pub fn stop_service(&self, service_id: u64) {
+        let sid = service_id.clone();
+        match self.sender.send(Message::StopService(service_id)) {
+            Err(e) => {
+                g_critical!(
+                    "InfinityTaskManager::SysInfo",
+                    "Error sending StopService({sid}) to gatherer: {e}",
+                );
+            }
+            _ => {}
+        }
+    }
+
+    pub fn restart_service(&self, service_id: u64) {
+        let sid = service_id.clone();
+        match self.sender.send(Message::RestartService(service_id)) {
+            Err(e) => {
+                g_critical!(
+                    "InfinityTaskManager::SysInfo",
+                    "Error sending RestartService({sid}) to gatherer: {e}",
+                );
+            }
+            _ => {}
+        }
+    }
+
+    pub fn enable_service(&self, service_id: u64) {
+        let sid = service_id.clone();
+        match self.sender.send(Message::EnableService(service_id)) {
+            Err(e) => {
+                g_critical!(
+                    "InfinityTaskManager::SysInfo",
+                    "Error sending EnableService({sid}) to gatherer: {e}",
+                );
+            }
+            _ => {}
+        }
+    }
+
+    pub fn disable_service(&self, service_id: u64) {
+        let sid = service_id.clone();
+        match self.sender.send(Message::DisableService(service_id)) {
+            Err(e) => {
+                g_critical!(
+                    "InfinityTaskManager::SysInfo",
+                    "Error sending DisableService({sid}) to gatherer: {e}",
+                );
+            }
+            _ => {}
+        }
+    }
+
+    pub fn eject_disk(
+        &self,
+        disk_id: &str,
+        done: impl FnOnce(Result<(), ErrorEjectFailed>) + 'static,
+    ) {
+        let disk_id = disk_id.to_owned();
+        self.request(
+            "EjectDisk",
+            |id| Message::EjectDisk(disk_id, id),
+            move |response| {
+                done(match response {
+                    Response::EjectResult(result) => result,
+                    response => fallback("EjectDisk", response, Ok(())),
+                })
+            },
+        );
+    }
+
+    pub fn smart_data(&self, disk_id: String, done: impl FnOnce(Option<SmartData>) + 'static) {
+        self.request(
+            "SmartData",
+            |id| Message::SmartData(disk_id, id),
+            move |response| {
+                done(match response {
+                    Response::SmartData(smart_data) => smart_data,
+                    response => fallback("SmartData", response, None),
+                })
+            },
+        );
+    }
+
+    pub fn about_system(&self, done: impl FnOnce(About) + 'static) {
+        self.request("AboutSystem", Message::AboutSystem, move |response| {
+            done(match response {
+                Response::AboutResult(about) => about,
+                response => fallback("AboutSystem", response, About::default()),
+            })
+        });
+    }
+
+    pub fn setup_script_name(&self, done: impl FnOnce(Result<ScriptName, String>) + 'static) {
+        self.request("ScriptName", Message::ScriptName, move |response| {
+            done(match response {
+                Response::ScriptNameResult(result) => result,
+                response => fallback("ScriptName", response, Err(NO_RESPONSE.to_owned())),
+            })
+        });
+    }
+
+    /// The result arrives in `InfinityTaskManagerApplication::setup_script_finished`.
+    pub fn setup_script_run(&self, revert: bool) -> Result<(), String> {
+        self.sender.send(Message::ScriptRun(revert)).map_err(|e| {
+            g_critical!(
+                "InfinityTaskManager::Application",
+                "Error sending ScriptRun to gatherer: {e}",
+            );
+            "Error sending ScriptRun to gatherer".to_string()
+        })
+    }
+
+    pub fn setup_script_open(&self, done: impl FnOnce(Result<(), String>) + 'static) {
+        self.request("ScriptOpen", Message::ScriptOpen, move |response| {
+            done(match response {
+                Response::ScriptResult(result) => result,
+                response => fallback("ScriptOpen", response, Err(NO_RESPONSE.to_owned())),
+            })
+        });
+    }
+}
+
+impl MagpieClient {
+    fn handle_incoming_message(
+        magpie: &Client,
+        rx: &mut Receiver<Message>,
+        timeout: Duration,
+        pending_script: &mut Option<bool>,
+    ) -> bool {
+        if let Ok(message) = rx.recv_timeout(timeout) {
+            Self::handle_message(magpie, message, pending_script);
+        }
+
+        if let Some(revert) = *pending_script {
+            match magpie.setup_script_status() {
+                Some(ScriptStatus::Running) | None => {}
+                Some(ScriptStatus::Idle) => {
+                    *pending_script = None;
+                    Self::deliver_script_result(
+                        revert,
+                        ScriptRunResult::Err(
+                            "Magpie restarted while the setup script was running".to_string(),
+                        ),
+                    );
+                }
+                Some(ScriptStatus::Finished(result)) => {
+                    *pending_script = None;
+                    Self::deliver_script_result(revert, result);
+                }
+            }
+        }
+
+        true
+    }
+
+    fn handle_message(magpie: &Client, message: Message, pending_script: &mut Option<bool>) {
+        match message {
+            Message::ContinueReading => {
+                g_warning!(
+                    "InfinityTaskManager::SysInfo",
+                    "Received ContinueReading message while not reading"
+                );
+            }
+            Message::UpdateCoreCountAffectsPercentages(show) => {
+                magpie.set_scale_cpu_usage_to_core_count(show);
+            }
+            Message::TerminateProcesses(pid) => {
+                magpie.terminate_processes(pid);
+            }
+            Message::KillProcesses(pids) => {
+                magpie.kill_processes(pids);
+            }
+            Message::InterruptProcesses(pids) => {
+                magpie.interrupt_processes(pids);
+            }
+            Message::HangupProcesses(pids) => {
+                magpie.hangup_processes(pids);
+            }
+            Message::ContinueProcesses(pids) => {
+                magpie.continue_processes(pids);
+            }
+            Message::SuspendProcesses(pids) => {
+                magpie.suspend_processes(pids);
+            }
+            Message::User1Processes(pids) => {
+                magpie.signal_user_one_processes(pids);
+            }
+            Message::User2Processes(pids) => {
+                magpie.signal_user_two_processes(pids);
+            }
+            Message::StartService(name) => {
+                magpie.start_service(name);
+            }
+            Message::StopService(name) => {
+                magpie.stop_service(name);
+            }
+            Message::RestartService(name) => {
+                magpie.restart_service(name);
+            }
+            Message::EnableService(name) => {
+                magpie.enable_service(name);
+            }
+            Message::DisableService(name) => {
+                magpie.disable_service(name);
+            }
+            Message::GetServiceLogs(name, pid, request_id) => {
+                send_response(request_id, Response::String(magpie.service_logs(name, pid)));
+            }
+            Message::EjectDisk(disk_id, request_id) => {
+                send_response(
+                    request_id,
+                    Response::EjectResult(magpie.eject_disk(disk_id)),
+                );
+            }
+            Message::SmartData(disk_id, request_id) => {
+                send_response(request_id, Response::SmartData(magpie.smart_data(disk_id)));
+            }
+            Message::AboutSystem(request_id) => {
+                send_response(request_id, Response::AboutResult(magpie.about()));
+            }
+            Message::ScriptName(request_id) => {
+                send_response(
+                    request_id,
+                    Response::ScriptNameResult(magpie.setup_script_info()),
+                );
+            }
+            Message::ScriptRun(revert) if pending_script.is_some() => {
+                g_warning!(
+                    "InfinityTaskManager::SysInfo",
+                    "Ignoring setup script request (revert: {revert}), a run is pending"
+                );
+            }
+            Message::ScriptRun(revert) => match magpie.setup_script_start(revert) {
+                Ok(()) => *pending_script = Some(revert),
+                Err(e) => Self::deliver_script_result(revert, ScriptRunResult::Err(e)),
+            },
+            Message::ScriptOpen(request_id) => {
+                send_response(
+                    request_id,
+                    Response::ScriptResult(magpie.setup_script_open()),
+                );
+            }
+        }
+    }
+
+    fn deliver_script_result(revert: bool, result: ScriptRunResult) {
+        idle_add_once(move || app!().setup_script_finished(revert, result));
+    }
+
+    fn gather_and_proxy(
+        mut rx: Receiver<Message>,
+        running: Arc<AtomicBool>,
+        speed: Arc<AtomicU64>,
+        reduced_activity: Arc<AtomicBool>,
+    ) {
+        let magpie = Client::new();
+        magpie.start();
+
+        let (running_processes, network_stats_error) = magpie.processes();
+        let mut readings = Readings {
+            running_processes,
+            network_stats_error,
+            running_apps: magpie.apps(),
+            disks_info: magpie.disks_info(),
+            gpus: magpie.gpus(),
+            cpu: magpie.cpu(),
+            mem_info: magpie.memory(),
+            mem_devices: magpie.memory_devices(),
+            fans: magpie.fans_info(),
+            npus: magpie.npus_info(),
+            batteries: magpie.batteries_info(),
+            network_connections: magpie.network_connections(),
+            user_services: magpie.user_services(),
+            system_services: magpie.system_services(),
+            includes_app_data: true,
+        };
+
+        readings
+            .disks_info
+            .sort_unstable_by(|d1, d2| d1.id.cmp(&d2.id));
+
+        let mut app_icons =
+            magpie.app_icons(readings.running_apps.keys().map(|k| k.clone()).collect());
+        let mut apps_with_icons: HashSet<String> = app_icons.keys().cloned().collect();
+
+        idle_add_once({
+            let initial_readings = Readings {
+                cpu: readings.cpu.clone(),
+                mem_info: readings.mem_info.clone(),
+                mem_devices: std::mem::take(&mut readings.mem_devices),
+                disks_info: std::mem::take(&mut readings.disks_info),
+                fans: std::mem::take(&mut readings.fans),
+                npus: std::mem::take(&mut readings.npus),
+                batteries: std::mem::take(&mut readings.batteries),
+                network_connections: std::mem::take(&mut readings.network_connections),
+                gpus: std::mem::take(&mut readings.gpus),
+                running_apps: std::mem::take(&mut readings.running_apps),
+                running_processes: std::mem::take(&mut readings.running_processes),
+                network_stats_error: std::mem::take(&mut readings.network_stats_error),
+                user_services: std::mem::take(&mut readings.user_services),
+                system_services: std::mem::take(&mut readings.system_services),
+                includes_app_data: true,
+            };
+
+            let initial_icons = std::mem::take(&mut app_icons);
+
+            move || {
+                app!().set_app_icons(initial_icons);
+                app!().set_initial_readings(initial_readings);
+                app!().setup_animations();
+            }
+        });
+
+        let mut pending_script = None;
+        loop {
+            match rx.recv() {
+                Ok(Message::ContinueReading) => break,
+                Ok(message) => Self::handle_message(&magpie, message, &mut pending_script),
+                Err(_) => {
+                    g_warning!(
+                        "InfinityTaskManager::SysInfo",
+                        "No more messages in the buffer and channel closed",
+                    );
+                    return;
+                }
+            }
+        }
+
+        'read_loop: while running.load(atomic::Ordering::Acquire) {
+            let loop_start = std::time::Instant::now();
+
+            let reduced = reduced_activity.load(atomic::Ordering::Acquire);
+
+            if !reduced {
+                let timer = std::time::Instant::now();
+                (readings.running_processes, readings.network_stats_error) = magpie.processes();
+                g_debug!(
+                    "InfinityTaskManager::Perf",
+                    "Process load load took: {:?}",
+                    timer.elapsed()
+                );
+
+                let timer = std::time::Instant::now();
+                readings.running_apps = magpie.apps();
+                g_debug!(
+                    "InfinityTaskManager::Perf",
+                    "Running apps load took: {:?}",
+                    timer.elapsed(),
+                );
+            }
+
+            let timer = std::time::Instant::now();
+            readings.disks_info = magpie.disks_info();
+            g_debug!(
+                "InfinityTaskManager::Perf",
+                "Disks info load took: {:?}",
+                timer.elapsed()
+            );
+
+            let timer = std::time::Instant::now();
+            readings.gpus = magpie.gpus();
+            g_debug!(
+                "InfinityTaskManager::Perf",
+                "GPU info load took: {:?}",
+                timer.elapsed()
+            );
+
+            let timer = std::time::Instant::now();
+            readings.cpu = magpie.cpu();
+            g_debug!(
+                "InfinityTaskManager::Perf",
+                "CPU info load took: {:?}",
+                timer.elapsed()
+            );
+
+            let timer = std::time::Instant::now();
+            readings.mem_info = magpie.memory();
+            g_debug!(
+                "InfinityTaskManager::Perf",
+                "Memory info load took: {:?}",
+                timer.elapsed()
+            );
+
+            let timer = std::time::Instant::now();
+            readings.network_connections = magpie.network_connections();
+            g_debug!(
+                "InfinityTaskManager::Perf",
+                "Network devices info load took: {:?}",
+                timer.elapsed()
+            );
+
+            let timer = std::time::Instant::now();
+            readings.fans = magpie.fans_info();
+            g_debug!(
+                "InfinityTaskManager::Perf",
+                "Fans info load took: {:?}",
+                timer.elapsed()
+            );
+
+            let timer = std::time::Instant::now();
+            readings.npus = magpie.npus_info();
+            g_debug!(
+                "InfinityTaskManager::Perf",
+                "NPUs info load took: {:?}",
+                timer.elapsed()
+            );
+
+            let timer = std::time::Instant::now();
+            readings.batteries = magpie.batteries_info();
+            g_debug!(
+                "InfinityTaskManager::Perf",
+                "Batteries info load took: {:?}",
+                timer.elapsed()
+            );
+
+            if !reduced {
+                let timer = std::time::Instant::now();
+                readings.user_services = magpie.user_services();
+                g_debug!(
+                    "InfinityTaskManager::Perf",
+                    "User services load took: {:?}",
+                    timer.elapsed()
+                );
+
+                let timer = std::time::Instant::now();
+                readings.system_services = magpie.system_services();
+                g_debug!(
+                    "InfinityTaskManager::Perf",
+                    "System services load took: {:?}",
+                    timer.elapsed()
+                );
+
+                let missing_icons: Vec<String> = readings
+                    .running_apps
+                    .keys()
+                    .filter(|app_id| !apps_with_icons.contains(*app_id))
+                    .cloned()
+                    .collect();
+
+                if !missing_icons.is_empty() {
+                    let app_icons = magpie.app_icons(missing_icons);
+
+                    if !app_icons.is_empty() {
+                        apps_with_icons.extend(app_icons.keys().cloned());
+                        idle_add_once({
+                            move || {
+                                app!().merge_app_icons(app_icons);
+                            }
+                        });
+                    }
+                }
+            }
+
+            readings
+                .disks_info
+                .sort_unstable_by(|d1, d2| d1.id.cmp(&d2.id));
+
+            if !running.load(atomic::Ordering::Acquire) {
+                break 'read_loop;
+            }
+
+            idle_add_once({
+                let mut new_readings = Readings {
+                    cpu: readings.cpu.clone(),
+                    mem_info: readings.mem_info.clone(),
+                    mem_devices: readings.mem_devices.clone(),
+                    disks_info: std::mem::take(&mut readings.disks_info),
+                    fans: std::mem::take(&mut readings.fans),
+                    npus: std::mem::take(&mut readings.npus),
+                    batteries: std::mem::take(&mut readings.batteries),
+                    network_connections: std::mem::take(&mut readings.network_connections),
+                    gpus: std::mem::take(&mut readings.gpus),
+                    running_apps: std::mem::take(&mut readings.running_apps),
+                    running_processes: std::mem::take(&mut readings.running_processes),
+                    network_stats_error: std::mem::take(&mut readings.network_stats_error),
+                    user_services: std::mem::take(&mut readings.user_services),
+                    system_services: std::mem::take(&mut readings.system_services),
+                    includes_app_data: !reduced,
+                };
+
+                move || {
+                    let app = app!();
+                    let now = std::time::Instant::now();
+                    let timer = std::time::Instant::now();
+                    if !app.refresh_readings(&mut new_readings) {
+                        g_critical!(
+                            "InfinityTaskManager::SysInfo",
+                            "Readings were not completely refreshed, stale readings will be displayed"
+                        );
+                    }
+                    g_debug!(
+                        "InfinityTaskManager::Perf",
+                        "UI refresh took: {:?}",
+                        timer.elapsed()
+                    );
+                    g_debug!(
+                        "InfinityTaskManager::SysInfo",
+                        "Refreshed readings in {:?}",
+                        now.elapsed()
+                    );
+                }
+            });
+
+            let mut wait_time = Duration::from_millis(
+                ((speed.load(atomic::Ordering::Relaxed) as f64 * INTERVAL_STEP) * 1000.) as u64,
+            )
+            .saturating_sub(loop_start.elapsed());
+
+            const ITERATIONS_COUNT: u32 = 10;
+
+            let wait_time_fraction = wait_time / ITERATIONS_COUNT;
+            for _ in 0..ITERATIONS_COUNT {
+                let wait_timer = std::time::Instant::now();
+
+                if !Self::handle_incoming_message(
+                    &magpie,
+                    &mut rx,
+                    wait_time_fraction,
+                    &mut pending_script,
+                ) {
+                    break 'read_loop;
+                }
+
+                if !running.load(atomic::Ordering::Acquire) {
+                    break 'read_loop;
+                }
+
+                wait_time = wait_time.saturating_sub(wait_timer.elapsed());
+                if wait_time.is_zero() {
+                    break;
+                }
+            }
+
+            if !Self::handle_incoming_message(&magpie, &mut rx, wait_time, &mut pending_script) {
+                break 'read_loop;
+            }
+
+            let elapsed_since_start = loop_start.elapsed();
+            g_debug!(
+                "InfinityTaskManager::Perf",
+                "Full read-publish cycle took {elapsed_since_start:?}",
+            );
+        }
+    }
+}

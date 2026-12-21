@@ -1,6 +1,6 @@
 name: Build Linux
 
-# Builds the Linux app and itm terminal UI on every push and pull request.
+# Builds the Linux .deb, .rpm and .AppImage on every push and pull request.
 # Download the files from the run's "Artifacts" section.
 on:
   push:
@@ -9,46 +9,135 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-linux:
-    runs-on: ubuntu-22.04
+  deb-rpm:
+    runs-on: ubuntu-24.04
+    container: ubuntu:26.04
     steps:
+      - name: Install git
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git ca-certificates
+
       - uses: actions/checkout@v7
 
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version: lts/*
-          cache: npm
-
-      - name: Install Rust stable
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Cache Rust build
-        uses: Swatinem/rust-cache@v2
-
-      - name: Install Linux dependencies
+      - name: Install build dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            blueprint-compiler build-essential cmake curl desktop-file-utils dpkg-dev gettext \
+            libadwaita-1-dev libdbus-1-dev libdrm-dev libgbm-dev libudev-dev meson ninja-build \
+            patchelf pkg-config rpm
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
 
-      - name: Install frontend dependencies
-        run: npm ci
+      - name: Build
+        run: |
+          export PATH="$HOME/.cargo/bin:$PATH"
+          VERSION=$(grep -m1 '^version = ' Cargo.toml | cut -d'"' -f2)
+          meson setup _build --prefix=/usr -Dbuildtype=release -Dversion="$VERSION"
+          ninja -C _build
+          DESTDIR="$PWD/staging" ninja -C _build install
 
-      - name: Build Linux bundles
-        run: npx tauri build --bundles deb,rpm,appimage
-
-      - name: Pack itm terminal UI
+      - name: Build .deb
         run: |
           set -euo pipefail
-          mkdir -p out itm-pkg
-          cp target/release/bundle/deb/*.deb out/
-          cp target/release/bundle/rpm/*.rpm out/
-          cp target/release/bundle/appimage/*.AppImage out/
-          cp target/release/itm LICENSE itm-pkg/
-          tar czf out/itm-x86_64-unknown-linux-gnu.tar.gz itm-pkg
+          VERSION=$(grep -m1 '^version = ' Cargo.toml | cut -d'"' -f2)
+          cp -a staging debroot
+          mkdir -p debroot/DEBIAN
+          size=$(du -sk debroot/usr | cut -f1)
+          cat > debroot/DEBIAN/control <<EOF
+          Package: infinity-task-manager
+          Version: $VERSION
+          Architecture: amd64
+          Maintainer: Infinity Linux OS
+          Installed-Size: $size
+          Depends: libgtk-4-1, libadwaita-1-0, libudev1, libdrm2, libgbm1
+          Section: utils
+          Priority: optional
+          Description: Default system monitor for Infinity Linux OS
+           Infinity Task Manager monitors CPU, memory, disk, network, GPU, fans and
+           battery usage. It also shows apps, processes and systemd services.
+          EOF
+          cat > debroot/DEBIAN/postinst <<'EOF'
+          #!/bin/sh
+          set -e
+          if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+            gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor || true
+          fi
+          if command -v update-desktop-database >/dev/null 2>&1; then
+            update-desktop-database -q /usr/share/applications || true
+          fi
+          if command -v glib-compile-schemas >/dev/null 2>&1; then
+            glib-compile-schemas /usr/share/glib-2.0/schemas || true
+          fi
+          exit 0
+          EOF
+          cp debroot/DEBIAN/postinst debroot/DEBIAN/postrm
+          chmod 0755 debroot/DEBIAN/postinst debroot/DEBIAN/postrm
+          dpkg-deb --build --root-owner-group debroot Infinity-Task-Manager-amd64.deb
 
-      - name: Upload artifacts
-        uses: actions/upload-artifact@v7
+      - name: Build .rpm
+        run: |
+          set -euo pipefail
+          VERSION=$(grep -m1 '^version = ' Cargo.toml | cut -d'"' -f2)
+          cat > infinity-task-manager.spec <<EOF
+          Name: infinity-task-manager
+          Version: $VERSION
+          Release: 1
+          Summary: Default system monitor for Infinity Linux OS
+          License: GPL-3.0-or-later
+          BuildArch: x86_64
+          AutoReqProv: no
+
+          %description
+          Infinity Task Manager monitors CPU, memory, disk, network, GPU, fans and
+          battery usage. It also shows apps, processes and systemd services.
+
+          %prep
+          %build
+          %install
+
+          %files
+          EOF
+          (cd staging && find usr \( -type f -o -type l \) | sort | sed 's|^|/|') >> infinity-task-manager.spec
+          mkdir -p rpmbuild
+          rpmbuild -bb --buildroot "$PWD/staging" \
+            --define "_topdir $PWD/rpmbuild" \
+            --define "__os_install_post %{nil}" \
+            --define "debug_package %{nil}" \
+            infinity-task-manager.spec
+          cp rpmbuild/RPMS/x86_64/infinity-task-manager-*.rpm Infinity-Task-Manager-x86_64.rpm
+
+      - uses: actions/upload-artifact@v7
         with:
-          name: infinity-task-manager-linux-x86_64
-          path: out/*
+          name: infinity-task-manager-linux-packages
+          path: |
+            Infinity-Task-Manager-amd64.deb
+            Infinity-Task-Manager-x86_64.rpm
+
+  appimage:
+    runs-on: ubuntu-24.04
+    container: archlinux:latest
+    steps:
+      - name: Install git
+        run: pacman -Syu --noconfirm --needed git
+
+      - uses: actions/checkout@v7
+
+      - name: Build and bundle AppImage
+        run: |
+          set -euxo pipefail
+          pacman -S --noconfirm --needed base-devel blueprint-compiler clang cmake desktop-file-utils \
+            gettext git gtk4 libadwaita libdrm libgbm lld meson ninja patchelf patch pkgconf python \
+            rust squashfs-tools systemd-libs wget zsync
+          VERSION=$(grep -m1 '^version = ' Cargo.toml | cut -d'"' -f2)
+          meson setup _build --prefix=/usr -Dbuildtype=release -Dversion="$VERSION"
+          ninja -C _build
+          ninja -C _build install
+          SRC_PATH="$PWD" VERSION_STRING="$VERSION" sh support/create-appimage.sh
+          ls -lh Infinity-Task-Manager-*.AppImage
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: infinity-task-manager-linux-appimage
+          path: Infinity-Task-Manager-x86_64.AppImage

@@ -1,169 +1,97 @@
-<p align="center">
-  <img src="public/infinity-task-manager.svg" width="72" alt="Infinity Task Manager logo" />
-</p>
+# Infinity Task Manager
 
-<h1 align="center">Infinity Task Manager</h1>
+Infinity Task Manager is the default standalone system monitor and process manager for **Infinity Linux OS**.
 
-<p align="center">
-  The default standalone system monitor for <strong>Infinity Linux OS</strong>.
-  A fast, open-source process and performance monitor built with
-  <a href="https://tauri.app">Tauri</a> and Rust. It comes as a desktop app
-  <em>and</em> <code>itm</code>, a terminal UI.
-</p>
+It is a complete rename and fork of [Mission Center](https://gitlab.com/mission-center-devs/mission-center).
+It monitors CPU, memory, disk, network, GPU, fans and battery. It also shows apps, processes and systemd services, and lets you control them.
 
-## What it is
-
-Infinity Task Manager shows what your computer is doing right now: which processes are
-running, how much CPU, memory and disk each one uses, and a live rolling history of
-system-wide CPU, memory, disk and network activity.
-
-- **Desktop app** (`infinity-task-manager`): a native window using the system webview.
-  It installs as the default System Monitor on Infinity Linux OS.
-- **Terminal UI** (`itm`): the same eight tabs in a terminal, for SSH sessions and servers.
-
-No telemetry and no background service: it only reads your system while it is open.
-
-## Install on Infinity Linux OS
-
-Every Linux package installs **both** apps: the desktop app (shown as
-**Infinity Task Manager** in the app menu, `Categories=System;Monitor;`) and the
-terminal UI (`itm`).
-
-### From a release
-
-Open the [latest release](https://github.com/zawarbaigofficial/Infinity-Task-Manager/releases/latest)
-and pick the file for Infinity Linux OS:
-
-- [`.deb`](https://github.com/zawarbaigofficial/Infinity-Task-Manager/releases/latest/download/Infinity-Task-Manager-amd64.deb):
-  `sudo apt install ./Infinity-Task-Manager-amd64.deb`
-- [`.rpm`](https://github.com/zawarbaigofficial/Infinity-Task-Manager/releases/latest/download/Infinity-Task-Manager-x86_64.rpm):
-  `sudo dnf install ./Infinity-Task-Manager-x86_64.rpm`
-- [`.AppImage`](https://github.com/zawarbaigofficial/Infinity-Task-Manager/releases/latest/download/Infinity-Task-Manager-x86_64.AppImage):
-  `chmod +x Infinity-Task-Manager-x86_64.AppImage && ./Infinity-Task-Manager-x86_64.AppImage`
-
-The current release links always give the newest version.
-
-### Just `itm` (terminal only)
-
-```bash
-curl -fsSL https://github.com/zawarbaigofficial/Infinity-Task-Manager/releases/latest/download/itm-x86_64-unknown-linux-gnu.tar.gz | tar xz
-sudo install itm-pkg/itm /usr/local/bin/
-```
-
-### From the Infinity Linux OS package repositories
-
-After the package repository is published from a GitHub release:
-
-```bash
-# apt (Debian/Ubuntu based Infinity Linux)
-sudo curl -fsSL -o /usr/share/keyrings/infinity-task-manager.asc \
-  https://zawarbaigofficial.github.io/Infinity-Task-Manager/KEY.asc
-sudo tee /etc/apt/sources.list.d/infinity-task-manager.sources > /dev/null <<'SOURCES'
-Types: deb
-URIs: https://zawarbaigofficial.github.io/Infinity-Task-Manager
-Suites: stable
-Components: main
-Signed-By: /usr/share/keyrings/infinity-task-manager.asc
-SOURCES
-sudo apt update && sudo apt install infinity-task-manager
-```
-
-```bash
-# pacman (Arch based Infinity Linux)
-curl -fsSL https://zawarbaigofficial.github.io/Infinity-Task-Manager/KEY.asc | sudo pacman-key --add -
-sudo pacman-key --lsign-key "Infinity Task Manager packages"
-printf '\n[infinity-task-manager]\nServer = https://zawarbaigofficial.github.io/Infinity-Task-Manager/arch/$arch\n' \
-  | sudo tee -a /etc/pacman.conf
-sudo pacman -Syu infinity-task-manager
-```
-
-Always use `pacman -Syu`, never `-Sy` alone.
-
-### Make it the default system monitor
-
-The packages install `/usr/share/applications/infinity-task-manager.desktop` with
-`Categories=System;Monitor;`, so Infinity Linux OS shows it in the **System Monitor**
-category. To launch it as `x-scheme-handler` / system-monitor default, set the default
-for the `System;Monitor` category in your desktop settings, or run:
-
-```bash
-xdg-mime default infinity-task-manager.desktop text/x-system-monitor 2>/dev/null || true
-```
-
-The app menu entry is **Infinity Task Manager**. The command is
-`infinity-task-manager`.
+This version is **1.0.0**.
 
 ## Features
 
-- **Processes**: grouped by app, searchable and sortable, with heat-mapped CPU and disk
-  usage, right-click **End task**, and an efficiency mode.
-- **Performance**: live CPU, memory, disk and network tiles and charts, per-processor
-  bars, and real hardware info.
-- **Details & Users**: flat process list with real status and owner; processes grouped
-  by user account.
-- **Startup apps & Services** (Linux): autostart entries and real systemd units
-  (`systemctl` and `systemctl --user`), with failed units listed first.
-- **Disk usage**: folder tree, space per file type and a treemap. Read-only.
-- **App history**: CPU time per app since launch.
-- **Terminal UI (`itm`)**: the same tabs over the same `itm-core` backend.
+- Live CPU, memory, swap, disk, network, GPU, fan and battery graphs
+- Per-app and per-process resource use
+- Process actions: stop, kill, suspend, resume and change priority
+- Systemd system and user services with start, stop, restart and logs
+- App detection with icons
+- Light and dark styles, plus configurable units
+- Native GTK 4 and libadwaita app written in Rust
 
-`itm --interval 1000` changes the refresh rate in milliseconds (default 1500, minimum
-250). Press `?` inside it for all key bindings.
+## Install on Infinity Linux OS
 
-## Build and run
+Download the files from [Releases](https://github.com/zawarbaigofficial/Infinity-Task-Manager/releases/latest):
 
-### Prerequisites
+| File | Use |
+|------|-----|
+| `Infinity-Task-Manager-amd64.deb` | Debian, Ubuntu and Debian-based Infinity Linux OS systems |
+| `Infinity-Task-Manager-x86_64.rpm` | Fedora, openSUSE and RPM-based Infinity Linux OS systems |
+| `Infinity-Task-Manager-x86_64.AppImage` | Portable Linux build |
 
-- Node.js 18+ and npm
-- Rust stable
-- Tauri Linux dependencies: `libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf`
-
-### Commands
+### .deb
 
 ```bash
-npm install                  # install frontend deps
-npm run dev                  # browser preview with mock data (localhost:1420)
-npm run tauri dev            # real desktop app
-npm run tauri build          # release bundles in target/release/bundle/
-cargo run -p itm             # terminal UI
-cargo test --workspace       # Rust tests
+sudo apt install ./Infinity-Task-Manager-amd64.deb
 ```
 
-For a Linux-only release build:
+### .rpm
 
 ```bash
-npm run tauri build -- --bundles deb,rpm,appimage
+sudo rpm -i Infinity-Task-Manager-x86_64.rpm
+# or
+sudo dnf install ./Infinity-Task-Manager-x86_64.rpm
 ```
 
-### GitHub Actions (Linux build)
+### AppImage
 
-- `.github/workflows/build-linux.yaml` builds the Linux app and `itm` on every push and
-  pull request. Download the `.deb`, `.rpm`, `.AppImage` and `itm` archive from the run's
-  **Artifacts**.
-- `.github/workflows/release.yaml` runs on `v*` tags and creates a draft release with
-  `Infinity-Task-Manager-amd64.deb`, `Infinity-Task-Manager-x86_64.rpm`,
-  `Infinity-Task-Manager-x86_64.AppImage` and `itm-x86_64-unknown-linux-gnu.tar.gz`.
-- `.github/workflows/publish-linux.yaml` publishes the update repositories on release.
-
-### Releasing
-
-1. Bump the version in `package.json`, `Cargo.toml` and `src-tauri/tauri.conf.json`.
-2. Push a `v*` tag and wait for the **Release (Linux)** workflow.
-3. Publish the draft release.
-
-## Project structure
-
+```bash
+chmod +x Infinity-Task-Manager-x86_64.AppImage
+./Infinity-Task-Manager-x86_64.AppImage
 ```
-src/                  React + TypeScript frontend
-core/                 itm-core: all system data collection
-src-tauri/            Tauri shell and app config
-tui/                  itm: terminal UI (ratatui + crossterm)
-tests/                Playwright frontend tests
-packaging/            Linux packaging: desktop entry, AppStream, apt, pacman, AUR
-.github/workflows/    Linux CI build, release and repository publishing
-public/               App logo
+
+Start the app from your applications menu as **Infinity Task Manager**, or run:
+
+```bash
+infinity-task-manager
 ```
+
+## Requirements
+
+- Linux x86_64
+- GLib 2.88 or newer
+- GTK 4.22 or newer
+- libadwaita 1.9 or newer
+- systemd (for the Services page)
+
+The AppImage bundles its libraries. The `.deb` and `.rpm` packages use the system libraries.
+
+## Build from source
+
+You need Meson 1.0.2 or newer, Rust 1.98 or newer, a C compiler, CMake, patch, and the GTK 4, libadwaita, libdrm, libgbm and libudev development packages. On Ubuntu 26.04 or newer:
+
+```bash
+sudo apt install blueprint-compiler build-essential cmake curl desktop-file-utils gettext git \
+  libadwaita-1-dev libdrm-dev libgbm-dev libudev-dev meson pkg-config
+```
+
+Then build:
+
+```bash
+meson setup _build --prefix=/usr -Dbuildtype=release
+ninja -C _build
+sudo ninja -C _build install
+```
+
+To run from the build directory, see the environment variables in `src/meson.build` (`MC_RESOURCE_DIR`, `MC_MAGPIE_HW_DB`, `GSETTINGS_SCHEMA_DIR` and `PATH`).
+
+### Build the packages
+
+Use the GitHub Actions workflows:
+
+- **Build Linux** runs on every push and pull request and uploads the `.deb`, `.rpm` and `.AppImage`.
+- **Release (Linux)** builds and publishes a GitHub release when the version in `Cargo.toml` and `meson.build` changes.
 
 ## License
 
-[MIT](LICENSE)
+Infinity Task Manager is free software under the GNU General Public License v3.0 or later. See [COPYING](COPYING).
+
+The original code is Copyright Mission Center Developers and contributors. The Infinity Task Manager rename and Infinity Linux OS integration are changes for this repository.

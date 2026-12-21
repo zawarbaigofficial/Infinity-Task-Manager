@@ -10,7 +10,7 @@ on:
 
 jobs:
   check:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     outputs:
       version: ${{ steps.ver.outputs.version }}
       publish: ${{ steps.ver.outputs.publish }}
@@ -20,7 +20,7 @@ jobs:
       - name: Check version against existing tags
         id: ver
         run: |
-          version=$(node -p "require('./package.json').version")
+          version=$(grep -m1 '^version = ' Cargo.toml | cut -d'"' -f2)
           echo "version=$version" >> "$GITHUB_OUTPUT"
           if [ "${GITHUB_REF_TYPE}" = "tag" ] || ! git ls-remote --exit-code --tags origin "refs/tags/v$version" >/dev/null; then
             echo "publish=true" >> "$GITHUB_OUTPUT"
@@ -29,65 +29,167 @@ jobs:
             echo "Tag v$version already exists. Skip build and release."
           fi
 
-  build-linux:
+  deb-rpm:
     needs: check
     if: needs.check.outputs.publish == 'true'
-    permissions:
-      contents: write
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
+    container: ubuntu:26.04
     steps:
+      - name: Install git
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git ca-certificates
+
       - uses: actions/checkout@v7
 
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version: lts/*
-          cache: npm
-
-      - name: Install Rust stable
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Cache Rust build
-        uses: Swatinem/rust-cache@v2
-
-      - name: Install Linux dependencies
+      - name: Install build dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            blueprint-compiler build-essential cmake curl desktop-file-utils dpkg-dev gettext \
+            libadwaita-1-dev libdbus-1-dev libdrm-dev libgbm-dev libudev-dev meson ninja-build \
+            patchelf pkg-config rpm
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
 
-      - name: Install frontend dependencies
-        run: npm ci
+      - name: Build
+        run: |
+          export PATH="$HOME/.cargo/bin:$PATH"
+          VERSION="${{ needs.check.outputs.version }}"
+          meson setup _build --prefix=/usr -Dbuildtype=release -Dversion="$VERSION"
+          ninja -C _build
+          DESTDIR="$PWD/staging" ninja -C _build install
 
-      # Builds the frontend, the desktop app and the itm terminal UI, then bundles .deb/.rpm/.AppImage.
-      - name: Build Linux bundles
-        run: npx tauri build --bundles deb,rpm,appimage
-
-      - name: Gather versionless assets
+      - name: Build .deb
         run: |
           set -euo pipefail
-          mkdir stable
-          b=target/release/bundle
-          cp "$(ls $b/deb/*.deb | head -n 1)" Infinity-Task-Manager-amd64.deb
-          cp "$(ls $b/rpm/*.rpm | head -n 1)" Infinity-Task-Manager-x86_64.rpm
-          cp "$(ls $b/appimage/*.AppImage | head -n 1)" Infinity-Task-Manager-x86_64.AppImage
-          chmod +x Infinity-Task-Manager-x86_64.AppImage
-          mkdir -p itm-pkg
-          cp target/release/itm LICENSE itm-pkg/
-          tar czf itm-x86_64-unknown-linux-gnu.tar.gz itm-pkg
-          mv Infinity-Task-Manager-* itm-x86_64-unknown-linux-gnu.tar.gz stable/
+          VERSION="${{ needs.check.outputs.version }}"
+          cp -a staging debroot
+          mkdir -p debroot/DEBIAN
+          size=$(du -sk debroot/usr | cut -f1)
+          cat > debroot/DEBIAN/control <<EOF
+          Package: infinity-task-manager
+          Version: $VERSION
+          Architecture: amd64
+          Maintainer: Infinity Linux OS
+          Installed-Size: $size
+          Depends: libgtk-4-1, libadwaita-1-0, libudev1, libdrm2, libgbm1
+          Section: utils
+          Priority: optional
+          Description: Default system monitor for Infinity Linux OS
+           Infinity Task Manager monitors CPU, memory, disk, network, GPU, fans and
+           battery usage. It also shows apps, processes and systemd services.
+          EOF
+          cat > debroot/DEBIAN/postinst <<'EOF'
+          #!/bin/sh
+          set -e
+          if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+            gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor || true
+          fi
+          if command -v update-desktop-database >/dev/null 2>&1; then
+            update-desktop-database -q /usr/share/applications || true
+          fi
+          if command -v glib-compile-schemas >/dev/null 2>&1; then
+            glib-compile-schemas /usr/share/glib-2.0/schemas || true
+          fi
+          exit 0
+          EOF
+          cp debroot/DEBIAN/postinst debroot/DEBIAN/postrm
+          chmod 0755 debroot/DEBIAN/postinst debroot/DEBIAN/postrm
+          dpkg-deb --build --root-owner-group debroot Infinity-Task-Manager-amd64.deb
 
-      - name: Upload build artifacts
-        uses: actions/upload-artifact@v7
+      - name: Build .rpm
+        run: |
+          set -euo pipefail
+          VERSION="${{ needs.check.outputs.version }}"
+          cat > infinity-task-manager.spec <<EOF
+          Name: infinity-task-manager
+          Version: $VERSION
+          Release: 1
+          Summary: Default system monitor for Infinity Linux OS
+          License: GPL-3.0-or-later
+          BuildArch: x86_64
+          AutoReqProv: no
+
+          %description
+          Infinity Task Manager monitors CPU, memory, disk, network, GPU, fans and
+          battery usage. It also shows apps, processes and systemd services.
+
+          %prep
+          %build
+          %install
+
+          %files
+          EOF
+          (cd staging && find usr \( -type f -o -type l \) | sort | sed 's|^|/|') >> infinity-task-manager.spec
+          mkdir -p rpmbuild
+          rpmbuild -bb --buildroot "$PWD/staging" \
+            --define "_topdir $PWD/rpmbuild" \
+            --define "__os_install_post %{nil}" \
+            --define "debug_package %{nil}" \
+            infinity-task-manager.spec
+          cp rpmbuild/RPMS/x86_64/infinity-task-manager-*.rpm Infinity-Task-Manager-x86_64.rpm
+
+      - uses: actions/upload-artifact@v7
         with:
-          name: infinity-task-manager-linux-x86_64
-          path: stable/*
+          name: linux-packages
+          path: |
+            Infinity-Task-Manager-amd64.deb
+            Infinity-Task-Manager-x86_64.rpm
+
+  appimage:
+    needs: check
+    if: needs.check.outputs.publish == 'true'
+    runs-on: ubuntu-24.04
+    container: archlinux:latest
+    steps:
+      - name: Install git
+        run: pacman -Syu --noconfirm --needed git
+
+      - uses: actions/checkout@v7
+
+      - name: Build and bundle AppImage
+        run: |
+          set -euxo pipefail
+          pacman -S --noconfirm --needed base-devel blueprint-compiler clang cmake desktop-file-utils \
+            gettext git gtk4 libadwaita libdrm libgbm lld meson ninja patchelf patch pkgconf python \
+            rust squashfs-tools systemd-libs wget zsync
+          VERSION="${{ needs.check.outputs.version }}"
+          meson setup _build --prefix=/usr -Dbuildtype=release -Dversion="$VERSION"
+          ninja -C _build
+          ninja -C _build install
+          SRC_PATH="$PWD" VERSION_STRING="$VERSION" sh support/create-appimage.sh
+          ls -lh Infinity-Task-Manager-*.AppImage
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux-appimage
+          path: Infinity-Task-Manager-x86_64.AppImage
+
+  release:
+    needs: [check, deb-rpm, appimage]
+    if: needs.check.outputs.publish == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          path: dist
+          merge-multiple: true
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ needs.check.outputs.version }}
           name: Infinity Task Manager v${{ needs.check.outputs.version }}
-          body: 'Linux build for Infinity Linux OS. Each package is a separate file: .deb, .rpm, .AppImage and the itm terminal UI.'
+          body: |
+            Infinity Task Manager ${{ needs.check.outputs.version }} for Infinity Linux OS.
+
+            Separate Linux files in this release:
+            - `Infinity-Task-Manager-amd64.deb` (.deb package)
+            - `Infinity-Task-Manager-x86_64.rpm` (.rpm package)
+            - `Infinity-Task-Manager-x86_64.AppImage` (portable AppImage)
           draft: false
           prerelease: false
-          files: stable/*
+          files: dist/*
