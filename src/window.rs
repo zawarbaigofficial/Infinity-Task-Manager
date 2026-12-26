@@ -37,6 +37,113 @@ use crate::widgets::Placeholder;
 use crate::widgets::ThemeSelector;
 use crate::{app, magpie_client::Readings, settings};
 
+/// libadwaita's `ColorScheme::Default` only follows the system preference
+/// when a settings portal reports one (`system_supports_color_schemes`).
+/// On desktops without that portal (e.g. Infinity OS on labwc) it silently
+/// falls back to light even when the user selected dark mode. Resolve the
+/// system preference ourselves from the sources system settings actually
+/// write, in order: `org.gnome.desktop.interface color-scheme` (live, so
+/// toggling dark mode applies without a restart), then `GTK_THEME`, then
+/// the GTK `settings.ini` files. Only when none of them say anything do we
+/// defer to libadwaita's portal-based default.
+fn desktop_interface_settings() -> Option<&'static gio::Settings> {
+    static SETTINGS: OnceLock<Option<gio::Settings>> = OnceLock::new();
+
+    SETTINGS
+        .get_or_init(|| {
+            let schema = gio::SettingsSchemaSource::default()?
+                .lookup("org.gnome.desktop.interface", true)?;
+            // gio::Settings::new aborts if the schema is missing, and
+            // reading a missing key aborts too, so check first: the
+            // schema is not guaranteed to be installed on every desktop.
+            schema
+                .has_key("color-scheme")
+                .then(|| gio::Settings::new("org.gnome.desktop.interface"))
+        })
+        .as_ref()
+}
+
+fn theme_name_prefers_dark(name: &str) -> Option<bool> {
+    let lower = name.trim().to_ascii_lowercase();
+    if lower == "dark" || lower.ends_with("-dark") || lower.ends_with("_dark") {
+        Some(true)
+    } else if lower == "light" || lower.ends_with("-light") || lower.ends_with("_light") {
+        Some(false)
+    } else {
+        None
+    }
+}
+
+fn gtk_theme_env_prefers_dark() -> Option<bool> {
+    let theme = std::env::var("GTK_THEME").ok()?;
+    let (name, variant) = match theme.split_once(':') {
+        Some((name, variant)) => (name, Some(variant)),
+        None => (theme.as_str(), None),
+    };
+    match variant {
+        Some("dark") => Some(true),
+        Some("light") => Some(false),
+        _ => theme_name_prefers_dark(name),
+    }
+}
+
+fn gtk_settings_ini_prefers_dark() -> Option<bool> {
+    let config_home = std::env::var_os("XDG_CONFIG_HOME")
+        .map(std::path::PathBuf::from)
+        .or_else(|| {
+            std::env::var_os("HOME").map(|home| std::path::PathBuf::from(home).join(".config"))
+        })?;
+
+    for version in ["gtk-4.0", "gtk-3.0"] {
+        let Ok(contents) =
+            std::fs::read_to_string(config_home.join(version).join("settings.ini"))
+        else {
+            continue;
+        };
+
+        let mut theme_dark = None;
+        for line in contents.lines() {
+            let line = line.trim();
+            if line.starts_with('#') || line.starts_with(';') || line.starts_with('[') {
+                continue;
+            }
+            let Some((key, value)) = line.split_once('=') else {
+                continue;
+            };
+            match key.trim() {
+                "gtk-application-prefer-dark-theme" => {
+                    return Some(matches!(value.trim(), "true" | "1" | "yes"));
+                }
+                "gtk-theme-name" => theme_dark = theme_name_prefers_dark(value.trim()),
+                _ => {}
+            }
+        }
+        if theme_dark.is_some() {
+            return theme_dark;
+        }
+    }
+
+    None
+}
+
+fn system_color_scheme() -> adw::ColorScheme {
+    if let Some(settings) = desktop_interface_settings() {
+        match settings.string("color-scheme").as_str() {
+            "prefer-dark" => return adw::ColorScheme::ForceDark,
+            "prefer-light" => return adw::ColorScheme::ForceLight,
+            // "default" carries no preference (and is also what a missing
+            // dconf backend reports), so keep looking below.
+            _ => {}
+        }
+    }
+
+    match gtk_theme_env_prefers_dark().or_else(gtk_settings_ini_prefers_dark) {
+        Some(true) => adw::ColorScheme::ForceDark,
+        Some(false) => adw::ColorScheme::ForceLight,
+        None => adw::ColorScheme::Default,
+    }
+}
+
 fn special_shortcuts(
 ) -> &'static HashMap<gdk::ModifierType, HashMap<gdk::Key, fn(&InfinityTaskManagerWindow) -> bool>> {
     fn select_device(window: &InfinityTaskManagerWindow, index: i32) -> bool {
@@ -530,7 +637,7 @@ mod imp {
                     "window-interface-style",
                     match interface_style.as_str() {
                         "default" => {
-                            style_manager.set_color_scheme(adw::ColorScheme::Default);
+                            style_manager.set_color_scheme(system_color_scheme());
                             adw::ffi::ADW_COLOR_SCHEME_DEFAULT
                         }
                         "force-light" => {
@@ -677,7 +784,7 @@ mod imp {
 
                 match settings.enum_("window-interface-style") {
                     adw::ffi::ADW_COLOR_SCHEME_DEFAULT => {
-                        style_manager.set_color_scheme(adw::ColorScheme::Default);
+                        style_manager.set_color_scheme(system_color_scheme());
                         action.set_state(&"default".to_variant());
                     }
                     adw::ffi::ADW_COLOR_SCHEME_FORCE_LIGHT => {
@@ -706,6 +813,27 @@ mod imp {
                     update_interface_style(&this, settings);
                 }
             });
+
+            // Follow live system dark/light changes (e.g. toggling dark
+            // mode in Infinity Settings) while in "follow system" mode.
+            // Without a settings portal libadwaita never sees these.
+            if let Some(desktop_settings) = desktop_interface_settings() {
+                desktop_settings.connect_changed(None, {
+                    let this = self.obj().downgrade();
+                    move |_, _| {
+                        let Some(this) = this.upgrade() else {
+                            return;
+                        };
+                        let settings = settings!();
+                        if settings.enum_("window-interface-style")
+                            == adw::ffi::ADW_COLOR_SCHEME_DEFAULT
+                        {
+                            update_interface_style(&this, &settings);
+                        }
+                    }
+                });
+            }
+
             update_interface_style(&self.obj(), &settings);
 
             if let Some(popover) = self

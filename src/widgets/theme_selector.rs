@@ -79,9 +79,13 @@ mod imp {
     }
 
     impl ThemeSelector {
-        fn on_system_supports_color_schemes_notify(&self, style_manager: &adw::StyleManager) {
-            self.obj()
-                .set_visible(style_manager.system_supports_color_schemes());
+        fn on_system_supports_color_schemes_notify(&self, _style_manager: &adw::StyleManager) {
+            // Always show the selector: "follow system" is resolved from
+            // org.gnome.desktop.interface / GTK_THEME / settings.ini by
+            // the window (see system_color_scheme in window.rs), so it
+            // works even where no settings portal reports a preference
+            // and system_supports_color_schemes() is false.
+            self.obj().set_visible(true);
         }
 
         fn on_dark_notify(&self, style_manager: &adw::StyleManager) {
