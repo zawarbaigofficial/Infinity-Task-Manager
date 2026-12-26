@@ -46,21 +46,30 @@ use crate::{app, magpie_client::Readings, settings};
 /// toggling dark mode applies without a restart), then `GTK_THEME`, then
 /// the GTK `settings.ini` files. Only when none of them say anything do we
 /// defer to libadwaita's portal-based default.
-fn desktop_interface_settings() -> Option<&'static gio::Settings> {
-    static SETTINGS: OnceLock<Option<gio::Settings>> = OnceLock::new();
+fn desktop_interface_settings() -> Option<gio::Settings> {
+    // gio::Settings is not Sync, so it cannot live in a static OnceLock.
+    // Cache it in thread-local storage instead (all callers run on the
+    // GTK main thread) and hand out a cheap GObject clone.
+    thread_local! {
+        static SETTINGS: RefCell<Option<Option<gio::Settings>>> =
+            const { RefCell::new(None) };
+    }
 
-    SETTINGS
-        .get_or_init(|| {
-            let schema = gio::SettingsSchemaSource::default()?
-                .lookup("org.gnome.desktop.interface", true)?;
-            // gio::Settings::new aborts if the schema is missing, and
-            // reading a missing key aborts too, so check first: the
-            // schema is not guaranteed to be installed on every desktop.
-            schema
-                .has_key("color-scheme")
-                .then(|| gio::Settings::new("org.gnome.desktop.interface"))
-        })
-        .as_ref()
+    SETTINGS.with(|cache| {
+        cache
+            .borrow_mut()
+            .get_or_insert_with(|| {
+                let schema = gio::SettingsSchemaSource::default()?
+                    .lookup("org.gnome.desktop.interface", true)?;
+                // gio::Settings::new aborts if the schema is missing, and
+                // reading a missing key aborts too, so check first: the
+                // schema is not guaranteed to be installed on every desktop.
+                schema
+                    .has_key("color-scheme")
+                    .then(|| gio::Settings::new("org.gnome.desktop.interface"))
+            })
+            .clone()
+    })
 }
 
 fn theme_name_prefers_dark(name: &str) -> Option<bool> {
