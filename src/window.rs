@@ -1353,8 +1353,12 @@ impl InfinityTaskManagerWindow {
             );
         }
 
+        // No Mission Center first-run popup on open: on the Infinity OS
+        // live ISO the home
+        // directory is fresh every boot, so "first-time-running" was always
+        // true and the setup dialog appeared on every launch. The dialog
+        // stays available on demand via the app.first-run-dialog menu action.
         if settings!().boolean("first-time-running") {
-            app!().show_first_run_dialog();
             settings!()
                 .set_boolean("first-time-running", false)
                 .unwrap_or_else(|_| {
