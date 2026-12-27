@@ -135,7 +135,41 @@ fn gtk_settings_ini_prefers_dark() -> Option<bool> {
     None
 }
 
+fn per_app_theme_override() -> Option<adw::ColorScheme> {
+    let config_home = std::env::var_os("XDG_CONFIG_HOME")
+        .filter(|s| !s.is_empty())
+        .map(std::path::PathBuf::from)
+        .or_else(|| {
+            std::env::var_os("HOME").map(|home| std::path::PathBuf::from(home).join(".config"))
+        })?;
+
+    let settings_path = config_home.join("infinity-desktop").join("settings.conf");
+    let contents = std::fs::read_to_string(&settings_path).ok()?;
+
+    let mut scheme = None;
+    for line in contents.lines() {
+        let line = line.trim();
+        if line.is_empty() || line.starts_with('#') || line.starts_with(';') {
+            continue;
+        }
+        let Some((key, value)) = line.split_once('=') else {
+            continue;
+        };
+        if key.trim() == "theme_taskmanager" {
+            scheme = match value.trim().to_ascii_lowercase().as_str() {
+                "dark" => Some(adw::ColorScheme::ForceDark),
+                "light" => Some(adw::ColorScheme::ForceLight),
+                _ => None,
+            };
+        }
+    }
+    scheme
+}
+
 fn system_color_scheme() -> adw::ColorScheme {
+    if let Some(scheme) = per_app_theme_override() {
+        return scheme;
+    }
     if let Some(settings) = desktop_interface_settings() {
         match settings.string("color-scheme").as_str() {
             "prefer-dark" => return adw::ColorScheme::ForceDark,
@@ -841,6 +875,28 @@ mod imp {
                         }
                     }
                 });
+            }
+
+            if let Some(config_home) = std::env::var_os("XDG_CONFIG_HOME")
+                .filter(|s| !s.is_empty())
+                .map(std::path::PathBuf::from)
+                .or_else(|| {
+                    std::env::var_os("HOME").map(|home| std::path::PathBuf::from(home).join(".config"))
+                }) {
+                let settings_path = config_home.join("infinity-desktop").join("settings.conf");
+                let file = gio::File::for_path(settings_path);
+                if let Ok(monitor) = file.monitor_file(gio::FileMonitorFlags::NONE, gio::Cancellable::NONE) {
+                    let this = self.obj().downgrade();
+                    monitor.connect_changed(move |_, _, _, _| {
+                        if let Some(this) = this.upgrade() {
+                            let settings = settings!();
+                            if settings.enum_("window-interface-style") == adw::ffi::ADW_COLOR_SCHEME_DEFAULT {
+                                update_interface_style(&this, &settings);
+                            }
+                        }
+                    });
+                    std::mem::forget(monitor);
+                }
             }
 
             update_interface_style(&self.obj(), &settings);

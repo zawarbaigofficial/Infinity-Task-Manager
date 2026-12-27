@@ -93,3 +93,29 @@ grid.layout-grid picture {
     background-size: 200% 100%;
     animation: mc-loading-shimmer 5s linear infinite;
 }
+
+/* GTK4 popover menus */
+popover.menu {
+    border-radius: 12px;
+    padding: 4px;
+}
+
+popover.menu modelbutton {
+    border-radius: 6px;
+}
+
+popover.menu modelbutton check:checked,
+popover.menu modelbutton radio:checked {
+    -gtk-icon-source: -gtk-icontheme("object-select-symbolic");
+}
+
+popover.menu modelbutton check:not(:checked),
+popover.menu modelbutton radio:not(:checked) {
+    -gtk-icon-source: none;
+}
+
+window.dialog,
+.dialog,
+messagedialog {
+    border-radius: 12px;
+}
